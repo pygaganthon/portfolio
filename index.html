@@ -27,6 +27,9 @@
   .box-body a,.vcard-list a,.graph-legend a{text-decoration:underline}
   code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
   html,body{overflow-x:hidden}
+  #toTop{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13.5px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{border-color:var(--accent);color:var(--accent)}
   .layout>*{min-width:0}
   main{min-width:0}
 
@@ -208,7 +211,9 @@
       <div class="side-block">
         <h2>Education</h2>
         <p style="font-size:14px;margin-bottom:8px"><b>University of Texas at Dallas</b><br><span class="muted">MS, Computer Science · GPA 3.8/4.0 · 2020</span></p>
-        <p style="font-size:14px"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><b>Kyushu Institute of Technology</b><br><span class="muted">Workshop · Japan · 2015</span></p>
+        <p style="font-size:14px"><b>École de technologie supérieure</b><br><span class="muted">Research Intern, Robotics · Montreal · 2014</span></p>
       </div>
     </aside>
 
@@ -234,7 +239,7 @@
             <div class="stat"><b>~7 min</b><span>rollback time, was 40 to 50 minutes</span></div>
           </div>
           <h2>⚙️ Loyalty platform pipeline</h2>
-          <div class="pipe" role="img" aria-label="Pipeline diagram: stores send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view">
+          <div class="pipe" role="img" aria-label="Pipeline diagram: stores send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view, synced with the points vendor, the system of record">
             <div class="stage"><b>350+ stores</b><span>plus card spend outside Nordstrom</span></div>
             <div class="link"><i></i><i></i><i></i></div>
             <div class="stage"><b>Ingest API</b><span>API Gateway</span></div>
@@ -244,6 +249,8 @@
             <div class="stage"><b>Stream consumers</b><span>Java services</span></div>
             <div class="link"><i></i><i></i><i></i></div>
             <div class="stage"><b>Aurora + DynamoDB</b><span>storage and views</span></div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage"><b>Points vendor</b><span>system of record</span></div>
           </div>
           <p class="muted" style="font-size:13.5px">About 10M transactions a day, from 350 plus stores and from Nordstrom card spend outside Nordstrom. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
           <h2>🛒 Checkout Points Service</h2>
@@ -372,5 +379,13 @@
 </div>
 
 
+<button id="toTop" type="button" aria-label="Back to top">↑ Back to top</button>
+<script>
+  var toTopBtn = document.getElementById('toTop');
+  function toggleToTop(){ if(window.scrollY > 400){ toTopBtn.classList.add('show'); } else { toTopBtn.classList.remove('show'); } }
+  window.addEventListener('scroll', toggleToTop);
+  toggleToTop();
+  toTopBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
 </body>
 </html>
