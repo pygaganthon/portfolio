@@ -15,6 +15,7 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:15px}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
+    .box-body a,.vcard-list a,.graph-legend a{text-decoration:underline}
   code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
   .topbar{background:var(--bg-inset);border-bottom:1px solid var(--border-muted);padding:14px 0}
   .topbar .wrap{display:flex;align-items:center;gap:14px}
@@ -29,7 +30,7 @@
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
   .layout{display:grid;grid-template-columns:296px 1fr;gap:24px;padding-top:28px}
   @media(max-width:900px){.layout{grid-template-columns:1fr}}
-  .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#3fb950);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;color:#fff;border:1px solid var(--border);letter-spacing:-2px}
+  .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#238636);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;color:#fff;border:1px solid var(--border);letter-spacing:-2px}
   .vcard-names{padding:16px 0 4px}
   .vcard-names .fullname{font-size:26px;font-weight:600;line-height:1.25}
   .vcard-names .username{font-size:20px;font-weight:300;color:var(--muted);line-height:1.3}
@@ -44,7 +45,7 @@
   .follow{font-size:14px;color:var(--muted);margin-top:14px}
   .follow b{color:var(--text)}
   .side-block{border-top:1px solid var(--border-muted);margin-top:20px;padding-top:16px}
-  .side-block h4{font-size:14px;margin-bottom:10px}
+  .side-block h4,.side-block h2{font-size:14px;margin-bottom:10px}
   .lang-row{font-size:12px;margin-bottom:8px}
   .lang-row .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .lang-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border-muted)}
@@ -89,7 +90,7 @@
   .job li{margin-bottom:4px}
   .job li b{color:var(--text);font-weight:600}
   .topics{margin-top:6px}
-  .topic{display:inline-block;background:rgba(56,139,253,.15);color:#79b8ff;border-radius:20px;padding:2px 12px;font-size:12.5px;font-weight:500;margin:3px 4px 3px 0}
+  .topic{display:inline-block;background:rgba(56,139,253,.15);color:#79b8ff;border-radius:20px;padding:4pxx 12px;font-size:12.5px;font-weight:500;margin:3px 4px 3px 0}
   .topic:hover{background:#1f6feb;color:#fff;text-decoration:none}
   footer{border-top:1px solid var(--border-muted);margin-top:8px;padding:26px 0 44px;color:var(--muted);font-size:13px}
 </style>
@@ -114,7 +115,7 @@
   <div class="layout">
 
     <aside>
-      <div class="avatar">GD</div>
+      <div class="avatar" role="img" aria-label="Gagan Deep">GD</div>
       <div class="vcard-names">
         <div class="fullname">Gagan Deep</div>
         <div class="username">pygaganthon</div>
@@ -130,7 +131,7 @@
         <li><span class="k">◷</span> Open to remote, hybrid, on-site · willing to relocate</li>
       </ul>
       <div class="side-block">
-        <h4>Top languages</h4>
+        <h2>Top languages</h2>
         <div class="lang-bar">
           <span style="width:58%;background:#b07219"></span>
           <span style="width:16%;background:#3572A5"></span>
@@ -143,7 +144,7 @@
         <div class="lang-row"><span class="dot" style="background:#89e051"></span>SQL &amp; Shell <span class="muted">12%</span></div>
       </div>
       <div class="side-block">
-        <h4>Education</h4>
+        <h2>Education</h2>
         <p style="font-size:14px;margin-bottom:8px"><b>University of Texas at Dallas</b><br><span class="muted">MS, Computer Science · GPA 3.8/4.0 · 2020</span></p>
         <p style="font-size:14px"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
       </div>
@@ -171,7 +172,7 @@
           </div>
           <h2>📈 Loyalty platform traffic</h2>
           <p class="muted" style="font-size:13.5px">One year of production days on the platform I own — darker is busier, brightest are peak sale events (2,765 requests/sec, 0.005% errors).</p>
-          <div class="graph" id="graph"></div>
+          <div class="graph" id="graph" aria-hidden="true"></div>
           <div class="graph-legend"><span>Peak sale day: 2,765 rps · ~5 rps fell through to the vendor</span><span>Less <i class="sq" style="background:#161b22"></i><i class="sq" style="background:#0e4429"></i><i class="sq" style="background:#006d32"></i><i class="sq" style="background:#26a641"></i><i class="sq" style="background:#39d353"></i> More</span></div>
         </div>
       </div>
