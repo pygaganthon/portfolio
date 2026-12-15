@@ -44,6 +44,7 @@
   .chapter{position:relative;margin-bottom:22px}
   .chapter:last-child{margin-bottom:4px}
   .chapter:before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+  .ctry{color:var(--orange);font-weight:600}
   .chapter .year{color:var(--green-bright);font-weight:700;font-size:13px;letter-spacing:.03em}
   .chapter h3{font-size:16.5px;margin:3px 0 5px}
   .chapter p{font-size:14.5px}
@@ -142,8 +143,17 @@
   .link i:nth-child(2){animation-delay:.6s}
   .link i:nth-child(3){animation-delay:1.2s}
   @keyframes flow{0%{left:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+  .vrow{position:relative;height:28px;margin:-8px 0 -4px}
+  .vlink{position:absolute;top:0;width:14px;height:28px;overflow:hidden;transform:translateX(-50%)}
+  .vlink i{position:absolute;left:50%;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--green-bright);opacity:0;animation:vflow 1.8s linear infinite}
+  .vlink i:nth-child(2){animation-delay:.6s}
+  .vlink i:nth-child(3){animation-delay:1.2s}
+  @keyframes vflow{0%{top:100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:-8px;opacity:0}}
+  .vlink::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--green-bright);z-index:2}
+  .link::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--green-bright);z-index:2}
+  @media(max-width:900px){.vrow{display:none}}
   @media(max-width:700px){.stage b{font-size:11.5px}.stage span{font-size:10px}.link{width:22px}}
-  @media (prefers-reduced-motion: reduce){.link i{animation:none;opacity:.6}}
+  @media (prefers-reduced-motion: reduce){.link i,.vlink i{animation:none;opacity:.6}}
   @media(max-width:560px){
     .wrap{padding:0 14px}
     .box-body{padding:16px}
@@ -276,14 +286,14 @@
               <div class="link"><i></i><i></i><i></i></div>
               <div class="stage"><b>Analytics + Finance</b></div>
             </div>
-            <div class="pipe" role="img" aria-label="Loyalty platform design, checkout flow: checkout calls the Checkout Points Service, which reads the DynamoDB materialized view, on a view miss calls the points vendor, which posts the points and sends the data back, and also calls more downstream services">
+            <div class="vrow" aria-hidden="true">
+              <div class="vlink" style="left:65%"><i></i><i></i><i></i></div>
+              <div class="vlink" style="left:80%"><i></i><i></i><i></i></div>
+            </div>
+            <div class="pipe" role="img" aria-label="Loyalty platform design, checkout flow: checkout calls the Checkout Points Service, which reads the DynamoDB view and calls the points vendor in the shared design above, and also calls more downstream services" style="margin-top:0">
               <div class="stage"><b>Checkout</b></div>
               <div class="link"><i></i><i></i><i></i></div>
               <div class="stage hot"><b>Checkout Points Service</b></div>
-              <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>DynamoDB view</b></div>
-              <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Points vendor</b></div>
               <div class="link"><i></i><i></i><i></i></div>
               <div class="stage"><b>More downstream services</b></div>
             </div>
@@ -323,62 +333,63 @@
           <div class="story">
             <div class="chapter">
               <div class="year">2012</div>
-              <h3>All India Rank 508 in IIT JEE</h3>
-              <p>I ranked 508 in the IIT JEE 2012, out of about 4.8 lakh students, roughly 480,000, who appeared across India for about 9,600 seats at the IITs. That rank opened the door to IIT Kanpur, and everything in this story follows from it.</p>
+              <h3><span class="ctry">India</span> · All India Rank 508 in IIT JEE</h3>
+              <p>I ranked 508 in the IIT JEE 2012, out of about 480,000 students who appeared across India for about 9,600 seats at the IITs. That rank opened the door to IIT Kanpur, and everything in this story follows from it.</p>
             </div>
             <div class="chapter">
               <div class="year">2012 to 2016</div>
-              <h3>BTech, Electrical Engineering · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=iitk.ac.in&sz=128" alt="" loading="lazy" onerror="this.remove()">IIT Kanpur</span></h3>
+              <h3><span class="ctry">India</span> · BTech, Electrical Engineering · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=iitk.ac.in&sz=128" alt="" loading="lazy" onerror="this.remove()">IIT Kanpur</span></h3>
               <p>Four years at IIT Kanpur, where I built my engineering base. The summers took me abroad, to research and industry internships in Canada and Japan.</p>
             </div>
             <div class="chapter">
               <div class="year">2014</div>
-              <h3>Research Intern, Robotics · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=etsmtl.ca&sz=128" alt="" loading="lazy" onerror="this.remove()">École de technologie supérieure</span></h3>
+              <h3><span class="ctry">Canada</span> · Research Intern, Robotics · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=etsmtl.ca&sz=128" alt="" loading="lazy" onerror="this.remove()">École de technologie supérieure</span></h3>
               <p>A summer in Montreal, Canada, doing robotics research. My first time living and working outside India.</p>
             </div>
             <div class="chapter">
               <div class="year">2015</div>
-              <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Sumitomo_Group_logo_Black.svg/250px-Sumitomo_Group_logo_Black.svg.png" alt="" loading="lazy" onerror="this.remove()">Sumitomo Precision Products</span></h3>
-              <p>A summer in Japan working on the control system for aircraft landing gear, on a team led by Makino Jun. The same summer I also attended a workshop at Kyushu Institute of Technology.</p>
+              <h3><span class="ctry">Japan</span> · Software Engineer Intern · <span class="co"><img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Sumitomo_Group_logo_Black.svg/250px-Sumitomo_Group_logo_Black.svg.png" alt="" loading="lazy" onerror="this.remove()">Sumitomo Precision Products</span></h3>
+              <h3><span class="ctry">Japan</span> · Workshop · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=www.kyutech.ac.jp&sz=128" alt="" loading="lazy" onerror="this.remove()">Kyushu Institute of Technology</span></h3>
+              <p>A summer in Japan working on the control system for aircraft landing gear, on a team led by Makino Jun, alongside a workshop at Kyushu Institute of Technology.</p>
             </div>
             <div class="chapter">
               <div class="year">2016</div>
-              <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=renesas.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Renesas Electronics</span></h3>
+              <h3><span class="ctry">Japan</span> · Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=renesas.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Renesas Electronics</span></h3>
               <p>After graduating from IIT Kanpur I moved to Tokyo and joined Renesas Electronics as a software engineer at the semiconductor company.</p>
             </div>
             <div class="chapter">
               <div class="year">2016 to 2018</div>
-              <h3>Product Manager · <span class="co"><img class="logo" src="https://loylty.com/favicon.ico" alt="" loading="lazy" onerror="this.remove()">Loyalty Rewardz</span></h3>
+              <h3><span class="ctry">India</span> · Product Manager · <span class="co"><img class="logo" src="https://loylty.com/favicon.ico" alt="" loading="lazy" onerror="this.remove()">Loyalty Rewardz</span></h3>
               <p>Back in India, I spent two years in Mumbai as a product manager and business architect for two national bank loyalty programs with a cumulative base of 56 million members, driving launches end to end across engineering, QA and mobile teams. It is where my interest in loyalty platforms began.</p>
             </div>
             <div class="chapter">
-              <div class="year">2019 to 2020</div>
-              <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=copart.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Copart</span></h3>
-              <p>I moved to the United States for my masters at UT Dallas, and during the program I interned at Copart in Dallas, building auction creation and scheduling features for the online vehicle auction platform in Spring Boot.</p>
+              <div class="year">2018 to 2020</div>
+              <h3><span class="ctry">USA</span> · MS, Computer Science · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=utdallas.edu&sz=128" alt="" loading="lazy" onerror="this.remove()">University of Texas at Dallas</span></h3>
+              <p>I moved to the United States for my masters in computer science at the University of Texas at Dallas, graduating in 2020 with a GPA of 3.8 out of 4.0.</p>
             </div>
             <div class="chapter">
-              <div class="year">2020</div>
-              <h3>MS, Computer Science · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=utdallas.edu&sz=128" alt="" loading="lazy" onerror="this.remove()">University of Texas at Dallas</span></h3>
-              <p>I completed my masters in computer science at the University of Texas at Dallas, graduating with a GPA of 3.8 out of 4.0.</p>
+              <div class="year">2019 to 2020</div>
+              <h3><span class="ctry">USA</span> · Software Engineer Intern · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=copart.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Copart</span></h3>
+              <p>During my masters I interned at Copart in Dallas, building auction creation and scheduling features for the online vehicle auction platform in Spring Boot.</p>
             </div>
             <div class="chapter">
               <div class="year">2020 to 2021</div>
-              <h3>Full Stack Developer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=talentpathway.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Talent Pathway</span></h3>
+              <h3><span class="ctry">USA</span> · Full Stack Developer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=talentpathway.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Talent Pathway</span></h3>
               <p>After my masters I built REST APIs for audit logging in an applicant tracking system, with 85 percent unit test coverage.</p>
             </div>
             <div class="chapter">
               <div class="year">2021</div>
-              <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=qliqsoft.com&sz=128" alt="" loading="lazy" onerror="this.remove()">QliqSOFT, Inc.</span></h3>
+              <h3><span class="ctry">USA</span> · Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=qliqsoft.com&sz=128" alt="" loading="lazy" onerror="this.remove()">QliqSOFT, Inc.</span></h3>
               <p>A short stint as a software engineer at QliqSOFT, a healthcare communication software company, working remotely from Dallas.</p>
             </div>
             <div class="chapter">
               <div class="year">2021 to 2022</div>
-              <h3>Software Engineer I · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
+              <h3><span class="ctry">USA</span> · Software Engineer I · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
               <p>I moved to Seattle and joined Nordstrom, where I built a real time Apache Flink proof of concept that was adopted as an internal reference implementation, migrated five services to Kubernetes, and built serverless data pipelines on AWS.</p>
             </div>
             <div class="chapter">
               <div class="year">2022 to present</div>
-              <h3>Software Engineer II and Tech Lead · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
+              <h3><span class="ctry">USA</span> · Software Engineer II and Tech Lead · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
               <p>Today I own the Kafka transaction pipeline and the Aurora PostgreSQL database for a loyalty platform processing about 10M transactions a day, and I lead the domain across all loyalty squads. I cut profile lookup latency 20 times with a DynamoDB materialized view, led P1 incident recovery, and brought rollback time down from 40 to 50 minutes to about 7 minutes.</p>
             </div>
           </div>
@@ -438,10 +449,10 @@
             <div>
               <p class="cat">Observability</p>
               <div class="skill-grid" style="margin-bottom:2px">
+                <span class="skill" data-name="New Relic"><img src="https://cdn.simpleicons.org/newrelic" alt="New Relic" loading="lazy" onerror="this.parentElement.remove()"></span>
                 <span class="skill" data-name="Datadog"><img src="https://cdn.simpleicons.org/datadog" alt="Datadog" loading="lazy" onerror="this.parentElement.remove()"></span>
                 <span class="skill" data-name="Prometheus"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" loading="lazy" onerror="this.parentElement.remove()"></span>
                 <span class="skill" data-name="Grafana"><img src="https://cdn.simpleicons.org/grafana" alt="Grafana" loading="lazy" onerror="this.parentElement.remove()"></span>
-                <span class="skill" data-name="New Relic"><img src="https://cdn.simpleicons.org/newrelic" alt="New Relic" loading="lazy" onerror="this.parentElement.remove()"></span>
                 <span class="skill" data-name="Splunk"><img src="https://cdn.simpleicons.org/splunk/white" alt="Splunk" loading="lazy" onerror="this.parentElement.remove()"></span>
               </div>
             </div>
