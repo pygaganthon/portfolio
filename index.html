@@ -26,9 +26,11 @@
   a:hover{text-decoration:underline}
   .box-body a,.vcard-list a,.graph-legend a{text-decoration:underline}
   code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
-    html,body{overflow-x:hidden}
-    .layout>*{min-width:0}
-    main{min-width:0}
+  html,body{overflow-x:hidden}
+  .layout>*{min-width:0}
+  main{min-width:0}
+
+  /* GitHub-style top bar */
   .topbar{background:var(--bg-inset);border-bottom:1px solid var(--border-muted);padding:14px 0}
   .topbar .wrap{display:flex;align-items:center;gap:14px}
   .topbar .mark{width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg-inset);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
@@ -44,12 +46,15 @@
   .tab{display:inline-block;padding:9px 14px;font-size:14px;color:var(--text);border-bottom:2px solid transparent;margin-bottom:-1px}
   .tab:hover{text-decoration:none;border-bottom-color:var(--muted)}
   .tab.active{border-bottom-color:#f78166;font-weight:600}
+
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
   .layout{display:grid;grid-template-columns:296px 1fr;gap:24px;padding-top:28px}
   @media(max-width:900px){.layout{grid-template-columns:1fr}
-                          .avatar{margin:0 auto}
-                            .vcard-names,.vcard-bio,.follow{text-align:center}
-                            .vcard-list{max-width:340px;margin-left:auto;margin-right:auto}}
+  .avatar{margin:0 auto}
+  .vcard-names,.vcard-bio,.follow{text-align:center}
+  .vcard-list{max-width:340px;margin-left:auto;margin-right:auto}}
+
+  /* Profile sidebar */
   .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;object-fit:cover;border:1px solid var(--border);background:#1f6feb}
   .vcard-names{padding:16px 0 4px}
   .vcard-names .fullname{font-size:26px;font-weight:600;line-height:1.25}
@@ -70,6 +75,8 @@
   .lang-row .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .lang-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border-muted)}
   .lang-bar span{display:block;height:100%}
+
+  /* Main column boxes */
   .box{border:1px solid var(--border);border-radius:6px;background:var(--bg);margin-bottom:24px}
   .box-head{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;border-radius:6px 6px 0 0}
   .box-head .mono{color:var(--text)}
@@ -79,15 +86,19 @@
   .box-body h2:first-child{margin-top:0}
   .box-body p{margin-bottom:12px}
   .muted{color:var(--muted)}
+
   .terminal{background:var(--bg-inset);border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-size:13.5px;margin:16px 0;overflow-x:auto;max-width:100%}
   .terminal .prompt{color:var(--green-bright)}
   .terminal .out{color:var(--muted)}
   .terminal div{white-space:pre}
+
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 4px}
   @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
   .stat{border:1px solid var(--border);border-radius:6px;padding:14px;background:var(--card)}
   .stat b{font-size:22px;display:block;color:var(--green-bright)}
   .stat span{color:var(--muted);font-size:12.5px}
+
+  /* Pinned repo cards */
   .pinned{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:700px){.pinned{grid-template-columns:1fr}}
   .repo{border:1px solid var(--border);border-radius:6px;padding:16px;display:flex;flex-direction:column;background:var(--bg)}
@@ -96,44 +107,37 @@
   .repo p{color:var(--muted);font-size:13.5px;margin:9px 0;flex:1}
   .repo .meta{font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
   .repo .meta .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+  /* Contribution-style graph */
   .pipe{display:flex;align-items:center;margin:18px 0 12px}
-  
   .stage{flex:1;border:1px solid var(--border);background:var(--card);border-radius:6px;padding:12px 6px;text-align:center;min-width:0}
-  @media(max-width:560px){
-        .wrap{padding:0 14px}
-        .box-body{padding:16px}
-        .box-body h1{font-size:24px}
-        .terminal{font-size:11.5px;padding:12px}
-        .tabbar .wrap{overflow-x:auto}
-        .tab{padding:9px 10px;font-size:13.5px;white-space:nowrap}
-        .topbar .crumb{font-size:13.5px}
-        .avatar{width:190px;height:190px}
-        .pipe{flex-direction:column;align-items:stretch}
-        .link{width:14px;height:32px;margin:2px auto}
-        .link i{left:50%;margin-left:-3.5px;margin-top:0;animation-name:flowv}
-        .stage b{font-size:13.5px}
-        .stage span{font-size:11.5px}
-  }
-    @keyframes flowv{0%{top:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
-  .job{padding:16px 0;border-bottom:1px solid var(--border-muted)}
-  
   .stage b{display:block;font-size:13.5px}
   .stage span{color:var(--muted);font-size:11.5px}
   .stage.hot{border-color:#26a641;box-shadow:0 0 0 1px #26a641 inset}
-
   .link{width:46px;flex:none;position:relative;height:14px;overflow:hidden}
-
   .link i{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--green-bright);opacity:0;animation:flow 1.8s linear infinite}
-
   .link i:nth-child(2){animation-delay:.6s}
   .link i:nth-child(3){animation-delay:1.2s}
-
   @keyframes flow{0%{left:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
-
   @media(max-width:700px){.stage b{font-size:11.5px}.stage span{font-size:10px}.link{width:22px}}
-
   @media (prefers-reduced-motion: reduce){.link i{animation:none;opacity:.6}}
-  
+  @media(max-width:560px){
+    .wrap{padding:0 14px}
+    .box-body{padding:16px}
+    .box-body h1{font-size:24px}
+    .terminal{font-size:11.5px;padding:12px}
+    .tabbar .wrap{overflow-x:auto}
+    .tab{padding:9px 10px;font-size:13.5px;white-space:nowrap}
+    .topbar .crumb{font-size:13.5px}
+    .avatar{width:190px;height:190px}
+    .pipe{flex-direction:column;align-items:stretch}
+    .link{width:14px;height:32px;margin:2px auto}
+    .link i{left:50%;margin-left:-3.5px;margin-top:0;animation-name:flowv}
+    .stage b{font-size:13.5px}
+    .stage span{font-size:11.5px}
+  }
+  @keyframes flowv{0%{top:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+  .job{padding:16px 0;border-bottom:1px solid var(--border-muted)}
   .job:last-child{border-bottom:none}
   .job h3{font-size:16px}
   .job h3 .co{color:var(--accent);font-weight:600}
@@ -141,9 +145,11 @@
   .job ul{margin-left:18px;color:var(--muted);font-size:14px}
   .job li{margin-bottom:4px}
   .job li b{color:var(--text);font-weight:600}
+
   .topics{margin-top:6px}
   .topic{display:inline-block;background:rgba(56,139,253,.15);color:#79b8ff;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:500;margin:3px 4px 3px 0}
   .topic:hover{background:#1f6feb;color:#fff;text-decoration:none}
+
   footer{border-top:1px solid var(--border-muted);margin-top:8px;padding:26px 0 44px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -157,18 +163,19 @@
   </div>
 </div>
 
-  <div class="tabbar">
-    <div class="wrap">
-      <a class="tab" href="#skills">Skills</a>
-      <a class="tab active" href="#projects">Projects</a>
-      <a class="tab" href="#experience">Experience</a>
-      <a class="tab" href="#contact">Contact</a>
-    </div>
+<div class="tabbar">
+  <div class="wrap">
+    <a class="tab" href="#skills">Skills</a>
+    <a class="tab active" href="#projects">Projects</a>
+    <a class="tab" href="#experience">Experience</a>
+    <a class="tab" href="#contact">Contact</a>
   </div>
-  
+</div>
+
 <div class="wrap">
   <div class="layout">
 
+    <!-- Sidebar -->
     <aside>
       <img class="avatar" src="profile.jpg" alt="Photo of Gagan Deep">
       <div class="vcard-names">
@@ -205,6 +212,7 @@
       </div>
     </aside>
 
+    <!-- Main -->
     <main>
       <div class="box">
         <div class="box-head"><span><span class="mono">pygaganthon</span> / README.md</span><span>✎</span></div>
@@ -225,18 +233,17 @@
             <div class="stat"><b>350+</b><span>stores served</span></div>
             <div class="stat"><b>~7 min</b><span>rollback time, was 40 to 50 minutes</span></div>
           </div>
-<h2>⚙ Loyalty platform pipeline</h2>
+          <h2>⚙️ Loyalty platform pipeline</h2>
           <div class="pipe" role="img" aria-label="Pipeline diagram: stores send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view">
-            <div class="stage">350+ stores<br>transactions</div>
-
+            <div class="stage"><b>350+ stores</b><span>transactions</span></div>
             <div class="link"><i></i><i></i><i></i></div>
-            <div class="stage">Ingest API<br>API Gateway</div>
+            <div class="stage"><b>Ingest API</b><span>API Gateway</span></div>
             <div class="link"><i></i><i></i><i></i></div>
-            <div class="stage hot">Kafka brokers<br>loyalty topics</div>
+            <div class="stage hot"><b>Kafka brokers</b><span>loyalty topics</span></div>
             <div class="link"><i></i><i></i><i></i></div>
-            <div class="stage">Stream consumers<br>Java services</div>
+            <div class="stage"><b>Stream consumers</b><span>Java services</span></div>
             <div class="link"><i></i><i></i><i></i></div>
-            <div class="stage">Aurora + DynamoDB<br>storage and views</div>
+            <div class="stage"><b>Aurora + DynamoDB</b><span>storage and views</span></div>
           </div>
           <p class="muted" style="font-size:13.5px">About 10M transactions a day. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
         </div>
@@ -246,7 +253,7 @@
       <div class="pinned" style="margin-bottom:24px">
         <div class="repo">
           <div><span class="rname"><a href="#projects">DynamoDB Loyalty Materialized View</a></span><span class="pub">Production</span></div>
-          <p>Vendor profile reads were running at 8.7M a day with p95 around 200ms, and the vendor capped us near 1000 requests per second. I built a hybrid DynamoDB materialized view keyed by customer. We write to the vendor first, then update the view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served. On our biggest sale day we hit 2765 requests per second with only about 5 falling through to the vendor, an error rate of 0.005%, and hit p95 dropped from 200ms to under 10ms.</p>
+          <p>Vendor profile reads were running at 8.7M a day with p95 around 200ms, and the vendor capped us near 1000 requests per second. I built a hybrid DynamoDB materialized view keyed by customer. We write to the vendor first, then update the view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served. On our biggest sale day we hit 2765 requests per second with only about 5 falling through to the vendor, an error rate of 0.005%, and hit p95 dropped from 200ms to under 10ms. The same DynamoDB storage also serves the lookup service used at checkout, where customers redeem their points. A checkout lookup reads the view directly, and when a profile is missing or the freshest balance is needed, the service calls the points vendor.</p>
           <div class="meta"><span><span class="dot" style="background:#b07219"></span>Java</span><span>▲ DynamoDB</span><span>⚑ drift detection + hourly reconciliation</span></div>
         </div>
         <div class="repo">
@@ -264,6 +271,8 @@
           <p>Production rollbacks took 40 to 50 minutes. I built a rollback pipeline with Argo Rollouts canary releases that cut rollback time to about 7 minutes, hardened the service after a P1 cascade failure (circuit breakers, timeouts, and pools sized from real traffic), and wrote the deployment and testing standards the team now follows.</p>
           <div class="meta"><span><span class="dot" style="background:#89e051"></span>Shell / YAML</span><span>▲ Kubernetes</span><span>⚑ Argo Rollouts</span></div>
         </div>
+
+
       </div>
 
       <div class="box" id="experience">
@@ -350,6 +359,7 @@
 
   <footer>© 2026 Gagan Deep · Seattle, WA · Built as a GitHub Pages site</footer>
 </div>
+
 
 </body>
 </html>
