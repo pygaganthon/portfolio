@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gagandeep Singh Jossan — Software Engineer | Backend & Platform Engineering</title>
+<meta name="description" content="Software Engineer specializing in backend and platform engineering: Java, Spring Boot, Kafka, AWS. Distributed systems, microservices and data pipelines at 10M transactions/day scale. Seattle, WA. IIT Kanpur, UT Dallas.">
+<style>
+  :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf3;--muted:#9aa7bd;--accent:#4da3ff;--line:#26314a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{padding:72px 0 40px;text-align:left}
+  h1{font-size:42px;line-height:1.15;letter-spacing:-.5px}
+  .role{font-size:20px;color:var(--accent);margin-top:10px;font-weight:600}
+  .tagline{color:var(--muted);font-size:17px;margin-top:14px;max-width:720px}
+  .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600}
+  .btn.primary{background:var(--accent);color:#08111f;border-color:var(--accent)}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:150px}
+  .stat b{font-size:22px;display:block}
+  .stat span{color:var(--muted);font-size:13px}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;margin-bottom:16px}
+  p{color:var(--text);margin-bottom:12px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:8px}
+  .tags{margin-top:8px}
+  .tag{display:inline-block;background:#1f2a44;border:1px solid var(--line);color:#c7d3e8;border-radius:20px;padding:2px 10px;font-size:12.5px;margin:2px 3px 2px 0}
+  .job{margin-bottom:22px}
+  .job h3{font-size:17px}
+  .job .when{color:var(--muted);font-size:14px;margin-bottom:6px}
+  .job ul{margin-left:18px;color:var(--muted);font-size:15px}
+  .job li{margin-bottom:5px}
+  .skills div{margin-bottom:10px}
+  .skills b{color:var(--text)}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gagandeep Singh Jossan</h1>
+    <div class="role">Software Engineer | Backend &amp; Platform Engineering</div>
+    <p class="tagline">I build distributed systems, microservices and data pipelines in Java, Spring Boot, Kafka and AWS, at 10M transactions per day scale. Tech lead for design, deployment and on-call. Seattle, WA. IIT Kanpur, UT Dallas.</p>
+    <div class="cta">
+      <a class="btn primary" href="resume.pdf">Download Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/gagansingh508">LinkedIn</a>
+      <a class="btn" href="mailto:gagan1994508@gmail.com">Email Me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10M/day</b><span>transactions on my pipeline</span></div>
+      <div class="stat"><b>20x</b><span>profile lookup latency cut</span></div>
+      <div class="stat"><b>350+</b><span>stores served</span></div>
+      <div class="stat"><b>6+ yrs</b><span>backend engineering</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>Backend software engineer and tech lead with 6+ years building event-driven systems in Java, Spring Boot, Kafka and AWS, plus 2 years as a product manager before engineering. At Nordstrom I own the transaction pipeline and database for a loyalty platform processing about 10M transactions a day across 350+ stores, and I am the domain lead for both across all loyalty squads.</p>
+    <p>I lead design through deployment and on-call, wrote the deployment and testing standards my team follows, and mentor engineers. I am interested in senior backend and data platform roles working on high-throughput, event-driven systems.</p>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>DynamoDB Loyalty Profile Materialized View</h3>
+        <p>Vendor profile reads ran 8.7M/day at ~200ms p95 with a hard ceiling near 1000 rps, a real risk during peak sales. I built a hybrid DynamoDB materialized view keyed by customer: write vendor first, then update the materialized view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served.</p>
+        <p>Peak sale traffic hit 2765 rps with only ~5 rps falling through to the vendor, error rate 0.005%, and materialized view hit p95 dropped from 200ms to under 10ms. Rollout was writes-first with drift detection, an hourly reconciliation job and a feature-flag bypass; it caught four workflows that were silently skipping materialized view writes on day one.</p>
+        <div class="tags"><span class="tag">DynamoDB</span><span class="tag">AWS</span><span class="tag">Caching</span><span class="tag">Distributed Systems</span></div>
+      </div>
+      <div class="card">
+        <h3>Kafka Loyalty Transaction Pipeline</h3>
+        <p>Own the Kafka and Aurora PostgreSQL pipeline processing about 10M loyalty transactions a day. Designed dual-topic routing for 20+ event types for zero-downtime migration with instant rollback via feature flags, and asynchronous event publishing on a bounded thread pool sized for 5x peak load, with S3 replay and a dead letter queue for failures.</p>
+        <p>Also restored correct points and spend for about 840K customer returns (about $100M) by leading automated deduplication across three systems.</p>
+        <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Aurora PostgreSQL</span></div>
+      </div>
+      <div class="card">
+        <h3>On-Call AI Triage Agent</h3>
+        <p>Built an incident helper for on-call engineers across a many-service rewards backend. It reads alert and support threads, runs read-only investigation scripts and reference notes, and returns a summary with a probable fault location. It never changes code or posts on its own; a human makes every change.</p>
+        <p>Every claim is cited to a generated code wiki with exact file, line and version, and it says "unknown" instead of guessing. Narrow context plus citations made it measurably more trustworthy during real shifts.</p>
+        <div class="tags"><span class="tag">LLM Tooling</span><span class="tag">Claude</span><span class="tag">Incident Response</span><span class="tag">Automation</span></div>
+      </div>
+      <div class="card">
+        <h3>Rollback Pipeline &amp; Canary Releases</h3>
+        <p>Production rollbacks took 40 to 50 minutes. I built a rollback pipeline with Argo Rollouts canary releases that cut rollback time to about 7 minutes, hardened the service after a P1 cascade failure (circuit breakers, timeouts, right-sized connection and thread pools), and wrote the deployment and testing standards the team now follows.</p>
+        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Argo Rollouts</span><span class="tag">CI/CD</span><span class="tag">Reliability</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <div><b>Languages:</b> <span class="muted">Java (17/21), Python, SQL, TypeScript</span></div>
+    <div><b>Backend &amp; APIs:</b> <span class="muted">Spring Boot, Node.js, REST APIs, GraphQL, Microservices, OAuth 2.0, API Gateway</span></div>
+    <div><b>Messaging &amp; Streaming:</b> <span class="muted">Apache Kafka, Apache Flink, RabbitMQ, Amazon SQS, event-driven architecture</span></div>
+    <div><b>Databases:</b> <span class="muted">PostgreSQL, Amazon Aurora, DynamoDB, MongoDB, Redis, Elasticsearch</span></div>
+    <div><b>Cloud &amp; DevOps:</b> <span class="muted">AWS (RDS, S3, Lambda, Step Functions, Glue), Docker, Kubernetes, Terraform, GitHub Actions, GitLab CI/CD</span></div>
+    <div><b>Observability:</b> <span class="muted">Datadog, Prometheus, Grafana, New Relic, Splunk</span></div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="job">
+      <h3>Nordstrom — Software Engineer II</h3>
+      <div class="when">July 2022 – Present · Seattle, WA</div>
+      <ul>
+        <li>Own the Kafka transaction pipeline and Aurora PostgreSQL database for a loyalty platform processing about 10M transactions a day across 350+ stores; domain lead across all loyalty squads.</li>
+        <li>Cut profile lookup latency 20x (p95 200ms to under 10ms) with a DynamoDB materialized view using write-through updates, conditional writes and drift detection.</li>
+        <li>Led P1 incident recovery for a cascade failure and hardened the service with circuit breakers, timeouts and right-sized pools.</li>
+        <li>Cut production rollback time from 40–50 minutes to about 7 minutes with a rollback pipeline and canary releases.</li>
+        <li>Secured service APIs for 50+ consuming teams with AWS API Gateway authentication and OAuth on Kafka streams.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Nordstrom — Software Engineer I</h3>
+      <div class="when">April 2021 – July 2022 · Seattle, WA</div>
+      <ul>
+        <li>Built a real-time Apache Flink POC adopted as an internal reference implementation; migrated five services to Kubernetes.</li>
+        <li>Built serverless data pipelines with AWS Glue, Step Functions and Lambda, with retries and error handling.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Talent Pathway — Full Stack Developer</h3>
+      <div class="when">September 2020 – March 2021 · Dallas, TX</div>
+      <ul><li>Built REST APIs for audit logging in an applicant tracking system, with 85% unit test coverage.</li></ul>
+    </div>
+    <div class="job">
+      <h3>Copart — Software Engineer Intern</h3>
+      <div class="when">May 2019 – January 2020 · Dallas, TX</div>
+      <ul><li>Built auction creation and scheduling features for an online vehicle auction platform in Spring Boot.</li></ul>
+    </div>
+    <div class="job">
+      <h3>Loyalty Rewardz — Product Manager</h3>
+      <div class="when">July 2016 – July 2018 · Mumbai, India</div>
+      <ul><li>Business architect for two Indian national bank loyalty programs with a cumulative base of 56 million members; drove end-to-end launches across engineering, QA and mobile teams.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p><b>University of Texas at Dallas</b> — MS, Computer Science, GPA 3.8/4.0, May 2020</p>
+    <p><b>Indian Institute of Technology Kanpur</b> — BTech, Electrical Engineering, May 2016</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:gagan1994508@gmail.com">gagan1994508@gmail.com</a> · LinkedIn: <a href="https://www.linkedin.com/in/gagansingh508">linkedin.com/in/gagansingh508</a> · Seattle, WA · Open to backend and data platform roles, remote, hybrid or on-site, and willing to relocate.</p>
+  </section>
+
+  <footer>© 2026 Gagandeep Singh Jossan · Seattle, WA</footer>
+</div>
+</body>
+</html>
