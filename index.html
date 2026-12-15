@@ -30,6 +30,8 @@
   #toTop{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13.5px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;box-shadow:0 4px 14px rgba(0,0,0,.4)}
   #toTop.show{opacity:1;pointer-events:auto}
   #toTop:hover{border-color:var(--accent);color:var(--accent)}
+  .logo{width:20px;height:20px;border-radius:5px;background:#fff;padding:2px;object-fit:contain;vertical-align:-5px;margin-right:7px}
+  .side-block .logo{width:18px;height:18px;vertical-align:-4px}
   .layout>*{min-width:0}
   main{min-width:0}
 
@@ -213,10 +215,11 @@
       </div>
       <div class="side-block">
         <h2>Education</h2>
-        <p style="font-size:14px;margin-bottom:8px"><b>University of Texas at Dallas</b><br><span class="muted">MS, Computer Science · GPA 3.8/4.0 · 2020</span></p>
-        <p style="font-size:14px;margin-bottom:8px"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
-        <p style="font-size:14px;margin-bottom:8px"><b>Kyushu Institute of Technology</b><br><span class="muted">Workshop · Japan · 2015</span></p>
-        <p style="font-size:14px"><b>École de technologie supérieure</b><br><span class="muted">Research Intern, Robotics · Montreal · 2014</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><img class="logo" src="https://www.google.com/s2/favicons?domain=utdallas.edu&sz=128" alt="" loading="lazy" onerror="this.remove()"><b>University of Texas at Dallas</b><br><span class="muted">MS, Computer Science · GPA 3.8/4.0 · 2020</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><img class="logo" src="https://www.google.com/s2/favicons?domain=iitk.ac.in&sz=128" alt="" loading="lazy" onerror="this.remove()"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><img class="logo" src="https://www.google.com/s2/favicons?domain=sumitomoprecision.co.jp&sz=128" alt="" loading="lazy" onerror="this.remove()"><b>Sumitomo Precision Products</b><br><span class="muted">Software Engineer Intern · Japan · 2015</span></p>
+        <p style="font-size:14px;margin-bottom:8px"><img class="logo" src="https://www.google.com/s2/favicons?domain=kyutech.ac.jp&sz=128" alt="" loading="lazy" onerror="this.remove()"><b>Kyushu Institute of Technology</b><br><span class="muted">Workshop · Japan · 2015</span></p>
+        <p style="font-size:14px"><img class="logo" src="https://www.google.com/s2/favicons?domain=etsmtl.ca&sz=128" alt="" loading="lazy" onerror="this.remove()"><b>École de technologie supérieure</b><br><span class="muted">Research Intern, Robotics · Montreal · 2014</span></p>
       </div>
     </aside>
 
@@ -305,7 +308,7 @@
         <div class="box-head"><span><span class="mono">experience</span> / work history</span><span>8 entries</span></div>
         <div class="box-body" style="padding-top:8px;padding-bottom:8px">
           <div class="job">
-            <h3>Software Engineer II · <span class="co">Nordstrom</span></h3>
+            <h3>Software Engineer II · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
             <div class="when">July 2022 to Present · Seattle, WA</div>
             <ul>
               <li>Own the Kafka transaction pipeline and Aurora PostgreSQL database for a loyalty platform processing about <b>10M transactions a day</b> across 350+ stores; domain lead across all loyalty squads.</li>
@@ -316,7 +319,7 @@
             </ul>
           </div>
           <div class="job">
-            <h3>Software Engineer I · <span class="co">Nordstrom</span></h3>
+            <h3>Software Engineer I · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
             <div class="when">April 2021 to July 2022 · Seattle, WA</div>
             <ul>
               <li>Built a real time Apache Flink POC adopted as an internal reference implementation; migrated five services to Kubernetes.</li>
@@ -324,37 +327,29 @@
             </ul>
           </div>
           <div class="job">
-            <h3>Software Engineer · <span class="co">QliqSOFT, Inc.</span></h3>
+            <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=qliqsoft.com&sz=128" alt="" loading="lazy" onerror="this.remove()">QliqSOFT, Inc.</span></h3>
             <div class="when">February 2021 to March 2021 · Dallas, TX · Remote</div>
             <ul><li>Software engineer at a healthcare communication software company.</li></ul>
           </div>
           <div class="job">
-            <h3>Full Stack Developer · <span class="co">Talent Pathway</span></h3>
+            <h3>Full Stack Developer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=talentpathway.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Talent Pathway</span></h3>
             <div class="when">September 2020 to March 2021 · Dallas, TX</div>
             <ul><li>Built REST APIs for audit logging in an applicant tracking system, with 85% unit test coverage.</li></ul>
           </div>
           <div class="job">
-            <h3>Software Engineer Intern · <span class="co">Copart</span></h3>
+            <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=copart.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Copart</span></h3>
             <div class="when">May 2019 to January 2020 · Dallas, TX</div>
             <ul><li>Built auction creation and scheduling features for an online vehicle auction platform in Spring Boot.</li></ul>
           </div>
           <div class="job">
-            <h3>Product Manager · <span class="co">Loyalty Rewardz</span></h3>
+            <h3>Product Manager · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=loyaltyrewardz.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Loyalty Rewardz</span></h3>
             <div class="when">July 2016 to July 2018 · Mumbai, India</div>
             <ul><li>Business architect for two Indian national bank loyalty programs with a cumulative base of 56 million members; drove end to end launches across engineering, QA and mobile teams.</li></ul>
           </div>
           <div class="job">
-            <h3>Software Engineer · <span class="co">Renesas Electronics</span></h3>
+            <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=renesas.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Renesas Electronics</span></h3>
             <div class="when">March 2016 to September 2016 · Tokyo, Japan</div>
             <ul><li>Software engineering role at the semiconductor company in Tokyo, after graduating from IIT Kanpur.</li></ul>
-          </div>
-          <div class="job">
-            <h3>Earlier internships · <span class="co">Japan &amp; Canada</span></h3>
-            <div class="when">2014 to 2015</div>
-            <ul>
-              <li>Software Engineer Intern, Sumitomo Precision Products, Japan (May to July 2015), plus a workshop at Kyushu Institute of Technology.</li>
-              <li>Research Intern in Robotics, École de technologie supérieure, Montreal (May to July 2014).</li>
-            </ul>
           </div>
         </div>
       </div>
