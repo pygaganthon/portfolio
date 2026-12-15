@@ -235,7 +235,7 @@
           </div>
           <h2>⚙️ Loyalty platform pipeline</h2>
           <div class="pipe" role="img" aria-label="Pipeline diagram: stores send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view">
-            <div class="stage"><b>350+ stores</b><span>transactions</span></div>
+            <div class="stage"><b>350+ stores</b><span>plus card spend outside Nordstrom</span></div>
             <div class="link"><i></i><i></i><i></i></div>
             <div class="stage"><b>Ingest API</b><span>API Gateway</span></div>
             <div class="link"><i></i><i></i><i></i></div>
@@ -245,7 +245,7 @@
             <div class="link"><i></i><i></i><i></i></div>
             <div class="stage"><b>Aurora + DynamoDB</b><span>storage and views</span></div>
           </div>
-          <p class="muted" style="font-size:13.5px">About 10M transactions a day. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
+          <p class="muted" style="font-size:13.5px">About 10M transactions a day, from 350 plus stores and from Nordstrom card spend outside Nordstrom. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
         </div>
       </div>
 
@@ -258,7 +258,7 @@
         </div>
         <div class="repo">
           <div><span class="rname"><a href="#projects">Kafka Loyalty Pipeline</a></span><span class="pub">Production</span></div>
-          <p>The Kafka and Aurora PostgreSQL pipeline processing ~10M loyalty transactions a day. Dual topic routing for 20 plus event types let us migrate with zero downtime and roll back instantly through feature flags. Publishing is async on a bounded thread pool sized for 5x peak load, with S3 replay and a dead letter queue for failures. Also led automated deduplication that restored points and spend for ~840K returns (~$100M).</p>
+          <p>The Kafka and Aurora PostgreSQL pipeline processing ~10M loyalty transactions a day, from stores and from Nordstrom card use outside Nordstrom. Dual topic routing for 20 plus event types let us migrate with zero downtime and roll back instantly through feature flags. Publishing is async on a bounded thread pool sized for 5x peak load, with S3 replay and a dead letter queue for failures. Also led automated deduplication that restored points and spend for ~840K returns (~$100M).</p>
           <div class="meta"><span><span class="dot" style="background:#b07219"></span>Java</span><span>▲ Apache Kafka</span><span>⚑ Aurora PostgreSQL</span></div>
         </div>
         <div class="repo">
