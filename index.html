@@ -271,7 +271,6 @@
               <div class="link"><i></i><i></i><i></i></div>
               <div class="stage"><b>More downstream services</b><span>called by the service</span></div>
             </div>
-            <p class="muted" style="font-size:13.5px">About 10M transactions a day flow in from 350 plus stores and from Nordstrom card spend outside Nordstrom, sync with the points vendor as the system of record, and feed analytics and finance downstream. At checkout the Checkout Points Service reads the same DynamoDB view and answers in under 10ms. On a view miss it calls the points vendor, which posts the points and sends the data back so the view is backfilled for the next lookup, and it also calls several other downstream services. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
           </div>
         </div>
       </div>
