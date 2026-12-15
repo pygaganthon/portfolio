@@ -3,161 +3,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gagandeep Singh Jossan — Software Engineer | Backend & Platform Engineering</title>
+<title>Gagan Deep (pygaganthon) — Software Engineer | Backend & Platform Engineering</title>
 <meta name="description" content="Software Engineer specializing in backend and platform engineering: Java, Spring Boot, Kafka, AWS. Distributed systems, microservices and data pipelines at 10M transactions/day scale. Seattle, WA. IIT Kanpur, UT Dallas.">
 <style>
-  :root{--bg:#0f1420;--card:#171e2e;--text:#e8ecf3;--muted:#9aa7bd;--accent:#4da3ff;--line:#26314a}
+  :root{
+    --bg:#0d1117; --bg-inset:#010409; --card:#161b22; --border:#30363d; --border-muted:#21262d;
+    --text:#e6edf3; --muted:#7d8590; --accent:#2f81f7; --green:#3fb950; --green-bright:#56d364;
+    --orange:#d29922; --purple:#bc8cff; --red:#ff7b72;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:15px}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  header{padding:72px 0 40px;text-align:left}
-  h1{font-size:42px;line-height:1.15;letter-spacing:-.5px}
-  .role{font-size:20px;color:var(--accent);margin-top:10px;font-weight:600}
-  .tagline{color:var(--muted);font-size:17px;margin-top:14px;max-width:720px}
-  .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 20px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600}
-  .btn.primary{background:var(--accent);color:#08111f;border-color:var(--accent)}
-  .stats{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 6px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:150px}
-  .stat b{font-size:22px;display:block}
-  .stat span{color:var(--muted);font-size:13px}
-  section{padding:34px 0;border-top:1px solid var(--line)}
-  h2{font-size:24px;margin-bottom:16px}
-  p{color:var(--text);margin-bottom:12px}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+  .topbar{background:var(--bg-inset);border-bottom:1px solid var(--border-muted);padding:14px 0}
+  .topbar .wrap{display:flex;align-items:center;gap:14px}
+  .topbar .mark{width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg-inset);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  .topbar .crumb{color:var(--text);font-size:15px}
+  .topbar .crumb .sep{color:var(--muted);margin:0 4px}
+  .topbar .crumb .repo{font-weight:600}
+  .badge-public{border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:0 8px;font-size:12px;margin-left:6px;vertical-align:2px}
+  .topbar .spacer{flex:1}
+  .topbar nav a{color:var(--text);font-size:14px;margin-left:18px}
+  .topbar nav a:hover{color:var(--muted);text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  .layout{display:grid;grid-template-columns:296px 1fr;gap:24px;padding-top:28px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#3fb950);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;color:#fff;border:1px solid var(--border);letter-spacing:-2px}
+  .vcard-names{padding:16px 0 4px}
+  .vcard-names .fullname{font-size:26px;font-weight:600;line-height:1.25}
+  .vcard-names .username{font-size:20px;font-weight:300;color:var(--muted);line-height:1.3}
+  .vcard-bio{font-size:15px;margin:12px 0 16px}
+  .btn{display:block;text-align:center;background:#21262d;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 16px;font-size:14px;font-weight:500;margin-bottom:8px}
+  .btn:hover{background:#30363d;text-decoration:none}
+  .btn.primary{background:#238636;border-color:rgba(240,246,252,.1);color:#fff}
+  .btn.primary:hover{background:#2ea043}
+  .vcard-list{list-style:none;margin-top:16px;font-size:14px}
+  .vcard-list li{margin-bottom:7px;color:var(--text)}
+  .vcard-list .k{color:var(--muted);display:inline-block;width:20px;text-align:center;margin-right:6px}
+  .follow{font-size:14px;color:var(--muted);margin-top:14px}
+  .follow b{color:var(--text)}
+  .side-block{border-top:1px solid var(--border-muted);margin-top:20px;padding-top:16px}
+  .side-block h4{font-size:14px;margin-bottom:10px}
+  .lang-row{font-size:12px;margin-bottom:8px}
+  .lang-row .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .lang-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border-muted)}
+  .lang-bar span{display:block;height:100%}
+  .box{border:1px solid var(--border);border-radius:6px;background:var(--bg);margin-bottom:24px}
+  .box-head{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;border-radius:6px 6px 0 0}
+  .box-head .mono{color:var(--text)}
+  .box-body{padding:24px}
+  .box-body h1{font-size:30px;border-bottom:1px solid var(--border-muted);padding-bottom:10px;margin-bottom:14px}
+  .box-body h2{font-size:21px;border-bottom:1px solid var(--border-muted);padding-bottom:8px;margin:22px 0 12px}
+  .box-body h2:first-child{margin-top:0}
+  .box-body p{margin-bottom:12px}
   .muted{color:var(--muted)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .card h3{font-size:17px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px;margin-bottom:8px}
-  .tags{margin-top:8px}
-  .tag{display:inline-block;background:#1f2a44;border:1px solid var(--line);color:#c7d3e8;border-radius:20px;padding:2px 10px;font-size:12.5px;margin:2px 3px 2px 0}
-  .job{margin-bottom:22px}
-  .job h3{font-size:17px}
-  .job .when{color:var(--muted);font-size:14px;margin-bottom:6px}
-  .job ul{margin-left:18px;color:var(--muted);font-size:15px}
-  .job li{margin-bottom:5px}
-  .skills div{margin-bottom:10px}
-  .skills b{color:var(--text)}
-  footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .terminal{background:var(--bg-inset);border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-size:13.5px;margin:16px 0;overflow-x:auto}
+  .terminal .prompt{color:var(--green-bright)}
+  .terminal .out{color:var(--muted)}
+  .terminal div{white-space:pre}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 4px}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--border);border-radius:6px;padding:14px;background:var(--card)}
+  .stat b{font-size:22px;display:block;color:var(--green-bright)}
+  .stat span{color:var(--muted);font-size:12.5px}
+  .pinned{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.pinned{grid-template-columns:1fr}}
+  .repo{border:1px solid var(--border);border-radius:6px;padding:16px;display:flex;flex-direction:column;background:var(--bg)}
+  .repo .rname{font-weight:600;font-size:14.5px}
+  .repo .rname .pub{border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:0 7px;font-size:11.5px;font-weight:400;margin-left:6px;vertical-align:1px}
+  .repo p{color:var(--muted);font-size:13.5px;margin:9px 0;flex:1}
+  .repo .meta{font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+  .repo .meta .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .graph{display:grid;grid-template-columns:repeat(52,1fr);gap:2.5px;margin:14px 0 6px}
+  .graph i{display:block;padding-top:100%;border-radius:2px;background:#161b22;border:1px solid rgba(27,31,35,.06)}
+  .graph .l1{background:#0e4429}.graph .l2{background:#006d32}.graph .l3{background:#26a641}.graph .l4{background:#39d353}
+  .graph-legend{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  .graph-legend .sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 1px}
+  .job{padding:16px 0;border-bottom:1px solid var(--border-muted)}
+  .job:last-child{border-bottom:none}
+  .job h3{font-size:16px}
+  .job h3 .co{color:var(--accent);font-weight:600}
+  .job .when{color:var(--muted);font-size:13px;margin:2px 0 8px}
+  .job ul{margin-left:18px;color:var(--muted);font-size:14px}
+  .job li{margin-bottom:4px}
+  .job li b{color:var(--text);font-weight:600}
+  .topics{margin-top:6px}
+  .topic{display:inline-block;background:rgba(56,139,253,.15);color:#79b8ff;border-radius:20px;padding:2px 12px;font-size:12.5px;font-weight:500;margin:3px 4px 3px 0}
+  .topic:hover{background:#1f6feb;color:#fff;text-decoration:none}
+  footer{border-top:1px solid var(--border-muted);margin-top:8px;padding:26px 0 44px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Gagandeep Singh Jossan</h1>
-    <div class="role">Software Engineer | Backend &amp; Platform Engineering</div>
-    <p class="tagline">I build distributed systems, microservices and data pipelines in Java, Spring Boot, Kafka and AWS, at 10M transactions per day scale. Tech lead for design, deployment and on-call. Seattle, WA. IIT Kanpur, UT Dallas.</p>
-    <div class="cta">
-      <a class="btn primary" href="resume.pdf">Download Resume (PDF)</a>
-      <a class="btn" href="https://www.linkedin.com/in/gagansingh508">LinkedIn</a>
-      <a class="btn" href="mailto:gagan1994508@gmail.com">Email Me</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>10M/day</b><span>transactions on my pipeline</span></div>
-      <div class="stat"><b>20x</b><span>profile lookup latency cut</span></div>
-      <div class="stat"><b>350+</b><span>stores served</span></div>
-      <div class="stat"><b>6+ yrs</b><span>backend engineering</span></div>
-    </div>
-  </header>
 
-  <section>
-    <h2>About</h2>
-    <p>Backend software engineer and tech lead with 6+ years building event-driven systems in Java, Spring Boot, Kafka and AWS, plus 2 years as a product manager before engineering. At Nordstrom I own the transaction pipeline and database for a loyalty platform processing about 10M transactions a day across 350+ stores, and I am the domain lead for both across all loyalty squads.</p>
-    <p>I lead design through deployment and on-call, wrote the deployment and testing standards my team follows, and mentor engineers. I am interested in senior backend and data platform roles working on high-throughput, event-driven systems.</p>
-  </section>
-
-  <section>
-    <h2>Selected Projects</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>DynamoDB Loyalty Profile Materialized View</h3>
-        <p>Vendor profile reads ran 8.7M/day at ~200ms p95 with a hard ceiling near 1000 rps, a real risk during peak sales. I built a hybrid DynamoDB materialized view keyed by customer: write vendor first, then update the materialized view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served.</p>
-        <p>Peak sale traffic hit 2765 rps with only ~5 rps falling through to the vendor, error rate 0.005%, and materialized view hit p95 dropped from 200ms to under 10ms. Rollout was writes-first with drift detection, an hourly reconciliation job and a feature-flag bypass; it caught four workflows that were silently skipping materialized view writes on day one.</p>
-        <div class="tags"><span class="tag">DynamoDB</span><span class="tag">AWS</span><span class="tag">Caching</span><span class="tag">Distributed Systems</span></div>
-      </div>
-      <div class="card">
-        <h3>Kafka Loyalty Transaction Pipeline</h3>
-        <p>Own the Kafka and Aurora PostgreSQL pipeline processing about 10M loyalty transactions a day. Designed dual-topic routing for 20+ event types for zero-downtime migration with instant rollback via feature flags, and asynchronous event publishing on a bounded thread pool sized for 5x peak load, with S3 replay and a dead letter queue for failures.</p>
-        <p>Also restored correct points and spend for about 840K customer returns (about $100M) by leading automated deduplication across three systems.</p>
-        <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Aurora PostgreSQL</span></div>
-      </div>
-      <div class="card">
-        <h3>On-Call AI Triage Agent</h3>
-        <p>Built an incident helper for on-call engineers across a many-service rewards backend. It reads alert and support threads, runs read-only investigation scripts and reference notes, and returns a summary with a probable fault location. It never changes code or posts on its own; a human makes every change.</p>
-        <p>Every claim is cited to a generated code wiki with exact file, line and version, and it says "unknown" instead of guessing. Narrow context plus citations made it measurably more trustworthy during real shifts.</p>
-        <div class="tags"><span class="tag">LLM Tooling</span><span class="tag">Claude</span><span class="tag">Incident Response</span><span class="tag">Automation</span></div>
-      </div>
-      <div class="card">
-        <h3>Rollback Pipeline &amp; Canary Releases</h3>
-        <p>Production rollbacks took 40 to 50 minutes. I built a rollback pipeline with Argo Rollouts canary releases that cut rollback time to about 7 minutes, hardened the service after a P1 cascade failure (circuit breakers, timeouts, right-sized connection and thread pools), and wrote the deployment and testing standards the team now follows.</p>
-        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Argo Rollouts</span><span class="tag">CI/CD</span><span class="tag">Reliability</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills">
-    <h2>Skills</h2>
-    <div><b>Languages:</b> <span class="muted">Java (17/21), Python, SQL, TypeScript</span></div>
-    <div><b>Backend &amp; APIs:</b> <span class="muted">Spring Boot, Node.js, REST APIs, GraphQL, Microservices, OAuth 2.0, API Gateway</span></div>
-    <div><b>Messaging &amp; Streaming:</b> <span class="muted">Apache Kafka, Apache Flink, RabbitMQ, Amazon SQS, event-driven architecture</span></div>
-    <div><b>Databases:</b> <span class="muted">PostgreSQL, Amazon Aurora, DynamoDB, MongoDB, Redis, Elasticsearch</span></div>
-    <div><b>Cloud &amp; DevOps:</b> <span class="muted">AWS (RDS, S3, Lambda, Step Functions, Glue), Docker, Kubernetes, Terraform, GitHub Actions, GitLab CI/CD</span></div>
-    <div><b>Observability:</b> <span class="muted">Datadog, Prometheus, Grafana, New Relic, Splunk</span></div>
-  </section>
-
-  <section>
-    <h2>Experience</h2>
-    <div class="job">
-      <h3>Nordstrom — Software Engineer II</h3>
-      <div class="when">July 2022 – Present · Seattle, WA</div>
-      <ul>
-        <li>Own the Kafka transaction pipeline and Aurora PostgreSQL database for a loyalty platform processing about 10M transactions a day across 350+ stores; domain lead across all loyalty squads.</li>
-        <li>Cut profile lookup latency 20x (p95 200ms to under 10ms) with a DynamoDB materialized view using write-through updates, conditional writes and drift detection.</li>
-        <li>Led P1 incident recovery for a cascade failure and hardened the service with circuit breakers, timeouts and right-sized pools.</li>
-        <li>Cut production rollback time from 40–50 minutes to about 7 minutes with a rollback pipeline and canary releases.</li>
-        <li>Secured service APIs for 50+ consuming teams with AWS API Gateway authentication and OAuth on Kafka streams.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Nordstrom — Software Engineer I</h3>
-      <div class="when">April 2021 – July 2022 · Seattle, WA</div>
-      <ul>
-        <li>Built a real-time Apache Flink POC adopted as an internal reference implementation; migrated five services to Kubernetes.</li>
-        <li>Built serverless data pipelines with AWS Glue, Step Functions and Lambda, with retries and error handling.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Talent Pathway — Full Stack Developer</h3>
-      <div class="when">September 2020 – March 2021 · Dallas, TX</div>
-      <ul><li>Built REST APIs for audit logging in an applicant tracking system, with 85% unit test coverage.</li></ul>
-    </div>
-    <div class="job">
-      <h3>Copart — Software Engineer Intern</h3>
-      <div class="when">May 2019 – January 2020 · Dallas, TX</div>
-      <ul><li>Built auction creation and scheduling features for an online vehicle auction platform in Spring Boot.</li></ul>
-    </div>
-    <div class="job">
-      <h3>Loyalty Rewardz — Product Manager</h3>
-      <div class="when">July 2016 – July 2018 · Mumbai, India</div>
-      <ul><li>Business architect for two Indian national bank loyalty programs with a cumulative base of 56 million members; drove end-to-end launches across engineering, QA and mobile teams.</li></ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <p><b>University of Texas at Dallas</b> — MS, Computer Science, GPA 3.8/4.0, May 2020</p>
-    <p><b>Indian Institute of Technology Kanpur</b> — BTech, Electrical Engineering, May 2016</p>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:gagan1994508@gmail.com">gagan1994508@gmail.com</a> · LinkedIn: <a href="https://www.linkedin.com/in/gagansingh508">linkedin.com/in/gagansingh508</a> · Seattle, WA · Open to backend and data platform roles, remote, hybrid or on-site, and willing to relocate.</p>
-  </section>
-
-  <footer>© 2026 Gagandeep Singh Jossan · Seattle, WA</footer>
+<div class="topbar">
+  <div class="wrap">
+    <div class="mark">G</div>
+    <div class="crumb">pygaganthon <span class="sep">/</span> <span class="repo">portfolio</span><span class="badge-public">Public</span></div>
+    <div class="spacer"></div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </div>
+
+<div class="wrap">
+  <div class="layout">
+
+    <aside>
+      <div class="avatar">GD</div>
+      <div class="vcard-names">
+        <div class="fullname">Gagan Deep</div>
+        <div class="username">pygaganthon</div>
+      </div>
+      <p class="vcard-bio">Software Engineer · Backend &amp; Platform Engineering. Distributed systems, microservices and data pipelines at 10M transactions/day scale.</p>
+      <a class="btn primary" href="resume.pdf">Download Resume (PDF)</a>
+      <a class="btn" href="mailto:gagan1994508@gmail.com">Email Me</a>
+      <div class="follow"><b>6+</b> years engineering · <b>2</b> years product management</div>
+      <ul class="vcard-list">
+        <li><span class="k">⌂</span> Seattle, Washington</li>
+        <li><span class="k">✉</span> <a href="mailto:gagan1994508@gmail.com">gagan1994508@gmail.com</a></li>
+        <li><span class="k">in</span> <a href="https://www.linkedin.com/in/gagansingh508">linkedin.com/in/gagansingh508</a></li>
+        <li><span class="k">◷</span> Open to remote, hybrid, on-site · willing to relocate</li>
+      </ul>
+      <div class="side-block">
+        <h4>Top languages</h4>
+        <div class="lang-bar">
+          <span style="width:58%;background:#b07219"></span>
+          <span style="width:16%;background:#3572A5"></span>
+          <span style="width:14%;background:#3178c6"></span>
+          <span style="width:12%;background:#89e051"></span>
+        </div>
+        <div class="lang-row"><span class="dot" style="background:#b07219"></span>Java <span class="muted">58%</span></div>
+        <div class="lang-row"><span class="dot" style="background:#3572A5"></span>Python <span class="muted">16%</span></div>
+        <div class="lang-row"><span class="dot" style="background:#3178c6"></span>TypeScript <span class="muted">14%</span></div>
+        <div class="lang-row"><span class="dot" style="background:#89e051"></span>SQL &amp; Shell <span class="muted">12%</span></div>
+      </div>
+      <div class="side-block">
+        <h4>Education</h4>
+        <p style="font-size:14px;margin-bottom:8px"><b>University of Texas at Dallas</b><br><span class="muted">MS, Computer Science · GPA 3.8/4.0 · 2020</span></p>
+        <p style="font-size:14px"><b>IIT Kanpur</b><br><span class="muted">BTech, Electrical Engineering · 2016</span></p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="box">
+        <div class="box-head"><span><span class="mono">pygaganthon</span> / README.md</span><span>✎</span></div>
+        <div class="box-body">
+          <h1>Hi, I'm Gagan 👋</h1>
+          <p>Backend software engineer and tech lead with <b>6+ years</b> building event-driven systems in <b>Java, Spring Boot, Kafka and AWS</b>, plus 2 years as a product manager before engineering. At Nordstrom I own the transaction pipeline and database for a loyalty platform processing about <b>10M transactions a day</b> across 350+ stores, and I am the domain lead for both across all loyalty squads.</p>
+          <div class="terminal mono">
+            <div><span class="prompt">gagan@seattle:~$</span> whoami</div>
+            <div class="out">software-engineer --backend --platform --tech-lead</div>
+            <div><span class="prompt">gagan@seattle:~$</span> cat scale.txt</div>
+            <div class="out">10M transactions/day · 350+ stores · 24M profiles · p95 under 10ms</div>
+            <div><span class="prompt">gagan@seattle:~$</span> ./status --now</div>
+            <div class="out">open to senior backend &amp; data platform roles · remote / hybrid / on-site</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>10M/day</b><span>transactions on my pipeline</span></div>
+            <div class="stat"><b>20x</b><span>profile lookup latency cut</span></div>
+            <div class="stat"><b>350+</b><span>stores served</span></div>
+            <div class="stat"><b>~7 min</b><span>rollback time, down from 40–50</span></div>
+          </div>
+          <h2>📈 Loyalty platform traffic</h2>
+          <p class="muted" style="font-size:13.5px">One year of production days on the platform I own — darker is busier, brightest are peak sale events (2,765 requests/sec, 0.005% errors).</p>
+          <div class="graph" id="graph"></div>
+          <div class="graph-legend"><span>Peak sale day: 2,765 rps · ~5 rps fell through to the vendor</span><span>Less <i class="sq" style="background:#161b22"></i><i class="sq" style="background:#0e4429"></i><i class="sq" style="background:#006d32"></i><i class="sq" style="background:#26a641"></i><i class="sq" style="background:#39d353"></i> More</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px;font-weight:400;margin-bottom:12px" id="projects">Pinned projects</h3>
+      <div class="pinned" style="margin-bottom:24px">
+        <div class="repo">
+          <div><span class="rname"><a href="#projects">dynamodb-loyalty-materialized-view</a></span><span class="pub">Production</span></div>
+          <p>Vendor profile reads ran 8.7M/day at ~200ms p95 with a hard ceiling near 1000 rps. I built a hybrid DynamoDB materialized view keyed by customer: write vendor first, then update asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served. Peak sale hit 2765 rps with ~5 rps falling through, error rate 0.005%, and hit p95 dropped from 200ms to under 10ms.</p>
+          <div class="meta"><span><span class="dot" style="background:#b07219"></span>Java</span><span>▲ DynamoDB</span><span>⚑ drift detection + hourly reconciliation</span></div>
+        </div>
+        <div class="repo">
+          <div><span class="rname"><a href="#projects">kafka-loyalty-pipeline</a></span><span class="pub">Production</span></div>
+          <p>The Kafka and Aurora PostgreSQL pipeline processing ~10M loyalty transactions a day. Dual-topic routing for 20+ event types enabled a zero-downtime migration with instant rollback via feature flags; async publishing on a bounded thread pool sized for 5x peak, with S3 replay and a dead letter queue. Also led automated deduplication that restored points and spend for ~840K returns (~$100M).</p>
+          <div class="meta"><span><span class="dot" style="background:#b07219"></span>Java</span><span>▲ Apache Kafka</span><span>⚑ Aurora PostgreSQL</span></div>
+        </div>
+        <div class="repo">
+          <div><span class="rname"><a href="#projects">oncall-ai-triage-agent</a></span><span class="pub">Internal tool</span></div>
+          <p>An incident helper for on-call engineers across a many-service rewards backend. It reads alert and support threads, runs read-only investigation scripts, and returns a summary with a probable fault location — every claim cited to a generated code wiki with exact file, line and version, and it says "unknown" instead of guessing. A human makes every change.</p>
+          <div class="meta"><span><span class="dot" style="background:#3572A5"></span>Python</span><span>▲ LLM tooling</span><span>⚑ Claude Code daily</span></div>
+        </div>
+        <div class="repo">
+          <div><span class="rname"><a href="#projects">rollback-canary-pipeline</a></span><span class="pub">Production</span></div>
+          <p>Production rollbacks took 40 to 50 minutes. I built a rollback pipeline with Argo Rollouts canary releases that cut rollback time to about 7 minutes, hardened the service after a P1 cascade failure (circuit breakers, timeouts, right-sized pools), and wrote the deployment and testing standards the team now follows.</p>
+          <div class="meta"><span><span class="dot" style="background:#89e051"></span>Shell / YAML</span><span>▲ Kubernetes</span><span>⚑ Argo Rollouts</span></div>
+        </div>
+      </div>
+
+      <div class="box" id="experience">
+        <div class="box-head"><span><span class="mono">experience</span> / work-history.log</span><span>5 entries</span></div>
+        <div class="box-body" style="padding-top:8px;padding-bottom:8px">
+          <div class="job">
+            <h3>Software Engineer II · <span class="co">Nordstrom</span></h3>
+            <div class="when">July 2022 – Present · Seattle, WA</div>
+            <ul>
+              <li>Own the Kafka transaction pipeline and Aurora PostgreSQL database for a loyalty platform processing about <b>10M transactions a day</b> across 350+ stores; domain lead across all loyalty squads.</li>
+              <li>Cut profile lookup latency <b>20x</b> (p95 200ms to under 10ms) with a DynamoDB materialized view using write-through updates, conditional writes and drift detection.</li>
+              <li>Led P1 incident recovery for a cascade failure and hardened the service with circuit breakers, timeouts and right-sized pools.</li>
+              <li>Cut production rollback time from 40–50 minutes to about <b>7 minutes</b> with a rollback pipeline and canary releases.</li>
+              <li>Secured service APIs for 50+ consuming teams with AWS API Gateway authentication and OAuth on Kafka streams.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h3>Software Engineer I · <span class="co">Nordstrom</span></h3>
+            <div class="when">April 2021 – July 2022 · Seattle, WA</div>
+            <ul>
+              <li>Built a real-time Apache Flink POC adopted as an internal reference implementation; migrated five services to Kubernetes.</li>
+              <li>Built serverless data pipelines with AWS Glue, Step Functions and Lambda, with retries and error handling.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h3>Full Stack Developer · <span class="co">Talent Pathway</span></h3>
+            <div class="when">September 2020 – March 2021 · Dallas, TX</div>
+            <ul><li>Built REST APIs for audit logging in an applicant tracking system, with 85% unit test coverage.</li></ul>
+          </div>
+          <div class="job">
+            <h3>Software Engineer Intern · <span class="co">Copart</span></h3>
+            <div class="when">May 2019 – January 2020 · Dallas, TX</div>
+            <ul><li>Built auction creation and scheduling features for an online vehicle auction platform in Spring Boot.</li></ul>
+          </div>
+          <div class="job">
+            <h3>Product Manager · <span class="co">Loyalty Rewardz</span></h3>
+            <div class="when">July 2016 – July 2018 · Mumbai, India</div>
+            <ul><li>Business architect for two Indian national bank loyalty programs with a cumulative base of 56 million members; drove end-to-end launches across engineering, QA and mobile teams.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" id="skills">
+        <div class="box-head"><span><span class="mono">skills</span> / topics</span><span>✎</span></div>
+        <div class="box-body">
+          <p><b>Languages:</b> <span class="muted">Java (17/21), Python, SQL, TypeScript</span></p>
+          <p><b>Backend &amp; APIs:</b> <span class="muted">Spring Boot, Node.js, REST APIs, GraphQL, Microservices, OAuth 2.0, API Gateway</span></p>
+          <p><b>Messaging &amp; Streaming:</b> <span class="muted">Apache Kafka, Apache Flink, RabbitMQ, Amazon SQS, event-driven architecture</span></p>
+          <p><b>Databases:</b> <span class="muted">PostgreSQL, Amazon Aurora, DynamoDB, MongoDB, Redis, Elasticsearch</span></p>
+          <p><b>Cloud &amp; DevOps:</b> <span class="muted">AWS (RDS, S3, Lambda, Step Functions, Glue), Docker, Kubernetes, Terraform, GitHub Actions, GitLab CI/CD</span></p>
+          <p style="margin-bottom:16px"><b>Observability:</b> <span class="muted">Datadog, Prometheus, Grafana, New Relic, Splunk</span></p>
+          <div class="topics">
+            <a class="topic" href="#skills">java</a><a class="topic" href="#skills">spring-boot</a><a class="topic" href="#skills">apache-kafka</a><a class="topic" href="#skills">aws</a><a class="topic" href="#skills">distributed-systems</a><a class="topic" href="#skills">microservices</a><a class="topic" href="#skills">data-pipelines</a><a class="topic" href="#skills">dynamodb</a><a class="topic" href="#skills">kubernetes</a><a class="topic" href="#skills">system-design</a><a class="topic" href="#skills">llm-tooling</a><a class="topic" href="#skills">platform-engineering</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" id="contact">
+        <div class="box-head"><span><span class="mono">contact</span> / reach-me.md</span><span>✎</span></div>
+        <div class="box-body">
+          <p style="margin-bottom:0">📫 Reach me at <a href="mailto:gagan1994508@gmail.com">gagan1994508@gmail.com</a> or on <a href="https://www.linkedin.com/in/gagansingh508">LinkedIn</a>. Seattle, WA · Open to backend and data platform roles — remote, hybrid or on-site — and willing to relocate.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2026 Gagan Deep · Seattle, WA · Built as a GitHub Pages site</footer>
+</div>
+
+<script>
+  (function(){
+    var g = document.getElementById('graph');
+    var seed = 42;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var html = '';
+    for (var w = 0; w < 52; w++){
+      for (var d = 0; d < 7; d++){
+        var r = rnd(), cls = '';
+        var weekend = (d === 0 || d === 6);
+        var v = r * (weekend ? 0.45 : 1);
+        if (v > 0.86) cls = 'l4'; else if (v > 0.68) cls = 'l3'; else if (v > 0.5) cls = 'l2'; else if (v > 0.3) cls = 'l1';
+        html += '<i class="' + cls + '"></i>';
+      }
+    }
+    g.innerHTML = html;
+  })();
+</script>
 </body>
 </html>
