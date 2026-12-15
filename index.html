@@ -246,6 +246,17 @@
             <div class="stage"><b>Aurora + DynamoDB</b><span>storage and views</span></div>
           </div>
           <p class="muted" style="font-size:13.5px">About 10M transactions a day, from 350 plus stores and from Nordstrom card spend outside Nordstrom. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
+          <h2>🛒 Checkout Points Service</h2>
+          <div class="pipe" role="img" aria-label="Checkout Points Service diagram: checkout calls the Checkout Points Service, which reads the DynamoDB materialized view, and on a view miss calls the points vendor, which posts the points and sends the data back">
+            <div class="stage"><b>Checkout</b><span>customers redeem points</span></div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage hot"><b>Checkout Points Service</b><span>API service</span></div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage"><b>DynamoDB view</b><span>answer in under 10ms</span></div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage"><b>Points vendor</b><span>called on a view miss</span></div>
+          </div>
+          <p class="muted" style="font-size:13.5px">On a view miss the Checkout Points Service calls the points vendor. The vendor posts the points and sends the data back to the service, and the view is backfilled for the next lookup.</p>
         </div>
       </div>
 
@@ -253,7 +264,7 @@
       <div class="pinned" style="margin-bottom:24px">
         <div class="repo">
           <div><span class="rname"><a href="#projects">DynamoDB Loyalty Materialized View</a></span><span class="pub">Production</span></div>
-          <p>Vendor profile reads were running at 8.7M a day with p95 around 200ms, and the vendor capped us near 1000 requests per second. I built a hybrid DynamoDB materialized view keyed by customer. We write to the vendor first, then update the view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served. On our biggest sale day we hit 2765 requests per second with only about 5 falling through to the vendor, an error rate of 0.005%, and hit p95 dropped from 200ms to under 10ms. The same DynamoDB storage also serves the lookup service used at checkout, where customers redeem their points. A checkout lookup reads the view directly, and when a profile is missing or the freshest balance is needed, the service calls the points vendor.</p>
+          <p>Vendor profile reads were running at 8.7M a day with p95 around 200ms, and the vendor capped us near 1000 requests per second. I built a hybrid DynamoDB materialized view keyed by customer. We write to the vendor first, then update the view asynchronously with a retry queue and conditional writes on the vendor timestamp, so stale data is never served. On our biggest sale day we hit 2765 requests per second with only about 5 falling through to the vendor, an error rate of 0.005%, and hit p95 dropped from 200ms to under 10ms. The same DynamoDB storage also backs the Checkout Points Service, where customers redeem their points at checkout. The service reads the view directly, and when a profile is missing or the freshest balance is needed, it calls the points vendor.</p>
           <div class="meta"><span><span class="dot" style="background:#b07219"></span>Java</span><span>▲ DynamoDB</span><span>⚑ drift detection + hourly reconciliation</span></div>
         </div>
         <div class="repo">
