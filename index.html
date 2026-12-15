@@ -32,10 +32,21 @@
   #toTop:hover{border-color:var(--accent);color:var(--accent)}
   .logo{width:20px;height:20px;border-radius:5px;background:#fff;padding:2px;object-fit:contain;vertical-align:-5px;margin-right:7px}
   .side-block .logo{width:18px;height:18px;vertical-align:-4px}
-  .skill-grid{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
-  .skill{width:52px;height:52px;border:1px solid var(--border);border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center}
-  .skill img{width:30px;height:30px}
+  .skill-grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+  .skill{width:46px;height:46px;border:1px solid var(--border);border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;position:relative}
+  .skill img{width:26px;height:26px}
+  .skill::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(2px);background:#1c2128;color:var(--text);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .skill:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+  .skills-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:2px 30px}
   .cat{font-weight:600;margin-top:2px}
+  .story{position:relative;padding-left:28px;margin-top:6px}
+  .story:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--border)}
+  .chapter{position:relative;margin-bottom:22px}
+  .chapter:last-child{margin-bottom:4px}
+  .chapter:before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+  .chapter .year{color:var(--green-bright);font-weight:700;font-size:13px;letter-spacing:.03em}
+  .chapter h3{font-size:16.5px;margin:3px 0 5px}
+  .chapter p{font-size:14.5px}
   .layout>*{min-width:0}
   main{min-width:0}
 
@@ -179,7 +190,7 @@
   <div class="wrap">
     <a class="tab" href="#skills">Skills</a>
     <a class="tab active" href="#projects">Projects</a>
-    <a class="tab" href="#experience">Experience</a>
+    <a class="tab" href="#story">Story</a>
     <a class="tab" href="#contact">Contact</a>
   </div>
 </div>
@@ -306,104 +317,134 @@
 
       </div>
 
-      <div class="box" id="experience">
-        <div class="box-head"><span><span class="mono">experience</span> / work history</span><span>7 entries</span></div>
-        <div class="box-body" style="padding-top:8px;padding-bottom:8px">
-          <div class="job">
-            <h3>Software Engineer II · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
-            <div class="when">July 2022 to Present · Seattle, WA</div>
-            <ul>
-              <li>Own the Kafka transaction pipeline and Aurora PostgreSQL database for a loyalty platform processing about <b>10M transactions a day</b> across 350+ stores; domain lead across all loyalty squads.</li>
-              <li>Cut profile lookup latency <b>20x</b> (p95 200ms to under 10ms) with a DynamoDB materialized view using write through updates, conditional writes and drift detection.</li>
-              <li>Led P1 incident recovery for a cascade failure and hardened the service with circuit breakers, timeouts and pools sized from real traffic.</li>
-              <li>Cut production rollback time from 40 to 50 minutes to about <b>7 minutes</b> with a rollback pipeline and canary releases.</li>
-              <li>Secured service APIs for 50+ consuming teams with AWS API Gateway authentication and OAuth on Kafka streams.</li>
-            </ul>
-          </div>
-          <div class="job">
-            <h3>Software Engineer I · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
-            <div class="when">April 2021 to July 2022 · Seattle, WA</div>
-            <ul>
-              <li>Built a real time Apache Flink POC adopted as an internal reference implementation; migrated five services to Kubernetes.</li>
-              <li>Built serverless data pipelines with AWS Glue, Step Functions and Lambda, with retries and error handling.</li>
-            </ul>
-          </div>
-          <div class="job">
-            <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=qliqsoft.com&sz=128" alt="" loading="lazy" onerror="this.remove()">QliqSOFT, Inc.</span></h3>
-            <div class="when">February 2021 to March 2021 · Dallas, TX · Remote</div>
-            <ul><li>Software engineer at a healthcare communication software company.</li></ul>
-          </div>
-          <div class="job">
-            <h3>Full Stack Developer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=talentpathway.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Talent Pathway</span></h3>
-            <div class="when">September 2020 to March 2021 · Dallas, TX</div>
-            <ul><li>Built REST APIs for audit logging in an applicant tracking system, with 85% unit test coverage.</li></ul>
-          </div>
-          <div class="job">
-            <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=copart.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Copart</span></h3>
-            <div class="when">May 2019 to January 2020 · Dallas, TX</div>
-            <ul><li>Built auction creation and scheduling features for an online vehicle auction platform in Spring Boot.</li></ul>
-          </div>
-          <div class="job">
-            <h3>Product Manager · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=loylty.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Loyalty Rewardz</span></h3>
-            <div class="when">July 2016 to July 2018 · Mumbai, India</div>
-            <ul><li>Business architect for two Indian national bank loyalty programs with a cumulative base of 56 million members; drove end to end launches across engineering, QA and mobile teams.</li></ul>
-          </div>
-          <div class="job">
-            <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=renesas.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Renesas Electronics</span></h3>
-            <div class="when">March 2016 to September 2016 · Tokyo, Japan</div>
-            <ul><li>Software engineering role at the semiconductor company in Tokyo, after graduating from IIT Kanpur.</li></ul>
+      <div class="box" id="story">
+        <div class="box-head"><span><span class="mono">story</span> / the journey so far</span><span>2012 to present</span></div>
+        <div class="box-body">
+          <div class="story">
+            <div class="chapter">
+              <div class="year">2012</div>
+              <h3>All India Rank 508 in IIT JEE</h3>
+              <p>I ranked 508 in the IIT JEE 2012, out of about 4.8 lakh students, roughly 480,000, who appeared across India for about 9,600 seats at the IITs. That rank opened the door to IIT Kanpur, and everything in this story follows from it.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2012 to 2016</div>
+              <h3>BTech, Electrical Engineering · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=iitk.ac.in&sz=128" alt="" loading="lazy" onerror="this.remove()">IIT Kanpur</span></h3>
+              <p>Four years at IIT Kanpur, where I built my engineering base. The summers took me abroad, to research and industry internships in Canada and Japan.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2014</div>
+              <h3>Research Intern, Robotics · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=etsmtl.ca&sz=128" alt="" loading="lazy" onerror="this.remove()">École de technologie supérieure</span></h3>
+              <p>A summer in Montreal, Canada, doing robotics research. My first time living and working outside India.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2015</div>
+              <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Sumitomo_Group_logo_Black.svg/250px-Sumitomo_Group_logo_Black.svg.png" alt="" loading="lazy" onerror="this.remove()">Sumitomo Precision Products</span></h3>
+              <p>A summer in Japan working on the control system for aircraft landing gear, on a team led by Makino Jun. The same summer I also attended a workshop at Kyushu Institute of Technology.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2016</div>
+              <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=renesas.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Renesas Electronics</span></h3>
+              <p>After graduating from IIT Kanpur I moved to Tokyo and joined Renesas Electronics as a software engineer at the semiconductor company.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2016 to 2018</div>
+              <h3>Product Manager · <span class="co"><img class="logo" src="https://loylty.com/favicon.ico" alt="" loading="lazy" onerror="this.remove()">Loyalty Rewardz</span></h3>
+              <p>Back in India, I spent two years in Mumbai as a product manager and business architect for two national bank loyalty programs with a cumulative base of 56 million members, driving launches end to end across engineering, QA and mobile teams. It is where my interest in loyalty platforms began.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2019 to 2020</div>
+              <h3>Software Engineer Intern · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=copart.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Copart</span></h3>
+              <p>I moved to the United States for my masters at UT Dallas, and during the program I interned at Copart in Dallas, building auction creation and scheduling features for the online vehicle auction platform in Spring Boot.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2020</div>
+              <h3>MS, Computer Science · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=utdallas.edu&sz=128" alt="" loading="lazy" onerror="this.remove()">University of Texas at Dallas</span></h3>
+              <p>I completed my masters in computer science at the University of Texas at Dallas, graduating with a GPA of 3.8 out of 4.0.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2020 to 2021</div>
+              <h3>Full Stack Developer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=talentpathway.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Talent Pathway</span></h3>
+              <p>After my masters I built REST APIs for audit logging in an applicant tracking system, with 85 percent unit test coverage.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2021</div>
+              <h3>Software Engineer · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=qliqsoft.com&sz=128" alt="" loading="lazy" onerror="this.remove()">QliqSOFT, Inc.</span></h3>
+              <p>A short stint as a software engineer at QliqSOFT, a healthcare communication software company, working remotely from Dallas.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2021 to 2022</div>
+              <h3>Software Engineer I · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
+              <p>I moved to Seattle and joined Nordstrom, where I built a real time Apache Flink proof of concept that was adopted as an internal reference implementation, migrated five services to Kubernetes, and built serverless data pipelines on AWS.</p>
+            </div>
+            <div class="chapter">
+              <div class="year">2022 to present</div>
+              <h3>Software Engineer II and Tech Lead · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
+              <p>Today I own the Kafka transaction pipeline and the Aurora PostgreSQL database for a loyalty platform processing about 10M transactions a day, and I lead the domain across all loyalty squads. I cut profile lookup latency 20 times with a DynamoDB materialized view, led P1 incident recovery, and brought rollback time down from 40 to 50 minutes to about 7 minutes.</p>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="box" id="skills">
-        <div class="box-head"><span><span class="mono">skills</span> / topics</span><span>✎</span></div>
+        <div class="box-head"><span><span class="mono">skills</span> / toolbox</span><span>✎</span></div>
         <div class="box-body">
-          <p class="cat">Languages</p>
-          <div class="skill-grid">
-            <span class="skill" title="Java"><img src="https://cdn.simpleicons.org/openjdk" alt="Java" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Python"><img src="https://cdn.simpleicons.org/python" alt="Python" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="TypeScript"><img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" loading="lazy" onerror="this.parentElement.remove()"></span>
-          </div>
-          <p class="cat">Backend &amp; APIs</p>
-          <div class="skill-grid">
-            <span class="skill" title="Spring Boot"><img src="https://cdn.simpleicons.org/springboot" alt="Spring Boot" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Node.js"><img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="GraphQL"><img src="https://cdn.simpleicons.org/graphql" alt="GraphQL" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="OAuth 2.0"><img src="https://cdn.simpleicons.org/oauth" alt="OAuth 2.0" loading="lazy" onerror="this.parentElement.remove()"></span>
-          </div>
-          <p class="cat">Messaging &amp; Streaming</p>
-          <div class="skill-grid">
-            <span class="skill" title="Apache Kafka"><img src="https://cdn.simpleicons.org/apachekafka/white" alt="Apache Kafka" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Apache Flink"><img src="https://cdn.simpleicons.org/apacheflink" alt="Apache Flink" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="RabbitMQ"><img src="https://cdn.simpleicons.org/rabbitmq" alt="RabbitMQ" loading="lazy" onerror="this.parentElement.remove()"></span>
-          </div>
-          <p class="cat">Databases</p>
-          <div class="skill-grid">
-            <span class="skill" title="PostgreSQL"><img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="DynamoDB"><img src="https://cdn.simpleicons.org/amazondynamodb" alt="DynamoDB" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="MongoDB"><img src="https://cdn.simpleicons.org/mongodb" alt="MongoDB" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Redis"><img src="https://cdn.simpleicons.org/redis" alt="Redis" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Elasticsearch"><img src="https://cdn.simpleicons.org/elasticsearch" alt="Elasticsearch" loading="lazy" onerror="this.parentElement.remove()"></span>
-          </div>
-          <p class="cat">Cloud &amp; DevOps</p>
-          <div class="skill-grid">
-            <span class="skill" title="AWS"><img src="https://cdn.simpleicons.org/amazonwebservices" alt="AWS" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="AWS Lambda"><img src="https://cdn.simpleicons.org/awslambda" alt="AWS Lambda" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Amazon S3"><img src="https://cdn.simpleicons.org/amazons3" alt="Amazon S3" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Docker"><img src="https://cdn.simpleicons.org/docker" alt="Docker" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Kubernetes"><img src="https://cdn.simpleicons.org/kubernetes" alt="Kubernetes" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Terraform"><img src="https://cdn.simpleicons.org/terraform" alt="Terraform" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="GitHub Actions"><img src="https://cdn.simpleicons.org/githubactions" alt="GitHub Actions" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="GitLab CI/CD"><img src="https://cdn.simpleicons.org/gitlab" alt="GitLab CI/CD" loading="lazy" onerror="this.parentElement.remove()"></span>
-          </div>
-          <p class="cat">Observability</p>
-          <div class="skill-grid" style="margin-bottom:2px">
-            <span class="skill" title="Datadog"><img src="https://cdn.simpleicons.org/datadog" alt="Datadog" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Prometheus"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Grafana"><img src="https://cdn.simpleicons.org/grafana" alt="Grafana" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="New Relic"><img src="https://cdn.simpleicons.org/newrelic" alt="New Relic" loading="lazy" onerror="this.parentElement.remove()"></span>
-            <span class="skill" title="Splunk"><img src="https://cdn.simpleicons.org/splunk" alt="Splunk" loading="lazy" onerror="this.parentElement.remove()"></span>
+                    <div class="skills-cols">
+            <div>
+              <p class="cat">Languages</p>
+              <div class="skill-grid">
+                <span class="skill" data-name="Java"><img src="https://cdn.simpleicons.org/openjdk/white" alt="Java" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Python"><img src="https://cdn.simpleicons.org/python" alt="Python" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="TypeScript"><img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
+            <div>
+              <p class="cat">Backend &amp; APIs</p>
+              <div class="skill-grid">
+                <span class="skill" data-name="Spring Boot"><img src="https://cdn.simpleicons.org/springboot" alt="Spring Boot" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Node.js"><img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="GraphQL"><img src="https://cdn.simpleicons.org/graphql" alt="GraphQL" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="OAuth 2.0"><img src="https://www.google.com/s2/favicons?domain=oauth.net&sz=128" alt="OAuth 2.0" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
+            <div>
+              <p class="cat">Messaging &amp; Streaming</p>
+              <div class="skill-grid">
+                <span class="skill" data-name="Apache Kafka"><img src="https://cdn.simpleicons.org/apachekafka/white" alt="Apache Kafka" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Apache Flink"><img src="https://cdn.simpleicons.org/apacheflink" alt="Apache Flink" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="RabbitMQ"><img src="https://cdn.simpleicons.org/rabbitmq" alt="RabbitMQ" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
+            <div>
+              <p class="cat">Databases</p>
+              <div class="skill-grid">
+                <span class="skill" data-name="PostgreSQL"><img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="DynamoDB"><img src="https://skillicons.dev/icons?i=dynamodb" alt="DynamoDB" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="MongoDB"><img src="https://cdn.simpleicons.org/mongodb" alt="MongoDB" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Redis"><img src="https://cdn.simpleicons.org/redis" alt="Redis" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Elasticsearch"><img src="https://cdn.simpleicons.org/elasticsearch" alt="Elasticsearch" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
+            <div>
+              <p class="cat">Cloud &amp; DevOps</p>
+              <div class="skill-grid">
+                <span class="skill" data-name="AWS"><img src="https://skillicons.dev/icons?i=aws" alt="AWS" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Docker"><img src="https://cdn.simpleicons.org/docker" alt="Docker" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Kubernetes"><img src="https://cdn.simpleicons.org/kubernetes" alt="Kubernetes" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Terraform"><img src="https://cdn.simpleicons.org/terraform" alt="Terraform" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="GitHub Actions"><img src="https://cdn.simpleicons.org/githubactions" alt="GitHub Actions" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="GitLab CI/CD"><img src="https://cdn.simpleicons.org/gitlab" alt="GitLab CI/CD" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
+            <div>
+              <p class="cat">Observability</p>
+              <div class="skill-grid" style="margin-bottom:2px">
+                <span class="skill" data-name="Datadog"><img src="https://cdn.simpleicons.org/datadog" alt="Datadog" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Prometheus"><img src="https://cdn.simpleicons.org/prometheus" alt="Prometheus" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Grafana"><img src="https://cdn.simpleicons.org/grafana" alt="Grafana" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="New Relic"><img src="https://cdn.simpleicons.org/newrelic" alt="New Relic" loading="lazy" onerror="this.parentElement.remove()"></span>
+                <span class="skill" data-name="Splunk"><img src="https://cdn.simpleicons.org/splunk/white" alt="Splunk" loading="lazy" onerror="this.parentElement.remove()"></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
