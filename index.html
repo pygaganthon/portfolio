@@ -26,6 +26,9 @@
   a:hover{text-decoration:underline}
   .box-body a,.vcard-list a,.graph-legend a{text-decoration:underline}
   code,.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+    html,body{overflow-x:hidden}
+    .layout>*{min-width:0}
+    main{min-width:0}
   .topbar{background:var(--bg-inset);border-bottom:1px solid var(--border-muted);padding:14px 0}
   .topbar .wrap{display:flex;align-items:center;gap:14px}
   .topbar .mark{width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg-inset);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
@@ -76,7 +79,7 @@
   .box-body h2:first-child{margin-top:0}
   .box-body p{margin-bottom:12px}
   .muted{color:var(--muted)}
-  .terminal{background:var(--bg-inset);border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-size:13.5px;margin:16px 0;overflow-x:auto}
+  .terminal{background:var(--bg-inset);border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-size:13.5px;margin:16px 0;overflow-x:auto;max-width:100%}
   .terminal .prompt{color:var(--green-bright)}
   .terminal .out{color:var(--muted)}
   .terminal div{white-space:pre}
@@ -104,6 +107,7 @@
         .tabbar .wrap{overflow-x:auto}
         .tab{padding:9px 10px;font-size:13.5px;white-space:nowrap}
         .topbar .crumb{font-size:13.5px}
+        .avatar{width:190px;height:190px}
         .pipe{flex-direction:column;align-items:stretch}
         .link{width:14px;height:32px;margin:2px auto}
         .link i{left:50%;margin-left:-3.5px;margin-top:0;animation-name:flowv}
