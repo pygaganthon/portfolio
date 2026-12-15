@@ -36,6 +36,11 @@
   .topbar .spacer{flex:1}
   .topbar nav a{color:var(--text);font-size:14px;margin-left:18px}
   .topbar nav a:hover{color:var(--muted);text-decoration:none}
+  .tabbar{border-bottom:1px solid var(--border);background:var(--bg)}
+  .tabbar .wrap{display:flex;gap:4px}
+  .tab{display:inline-block;padding:9px 14px;font-size:14px;color:var(--text);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab:hover{text-decoration:none;border-bottom-color:var(--muted)}
+  .tab.active{border-bottom-color:#f78166;font-weight:600}
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
   .layout{display:grid;grid-template-columns:296px 1fr;gap:24px;padding-top:28px}
   @media(max-width:900px){.layout{grid-template-columns:1fr}}
@@ -85,12 +90,28 @@
   .repo p{color:var(--muted);font-size:13.5px;margin:9px 0;flex:1}
   .repo .meta{font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
   .repo .meta .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-  .graph{display:grid;grid-template-columns:repeat(52,1fr);gap:2.5px;margin:14px 0 6px}
-  .graph i{display:block;padding-top:100%;border-radius:2px;background:#161b22;border:1px solid rgba(27,31,35,.06)}
-  .graph .l1{background:#0e4429}.graph .l2{background:#006d32}.graph .l3{background:#26a641}.graph .l4{background:#39d353}
-  .graph-legend{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
-  .graph-legend .sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 1px}
+  .pipe{display:flex;align-items:center;margin:18px 0 12px}
+  
+  .stage{flex:1;border:1px solid var(--border);background:var(--card);border-radius:6px;padding:12px 6px;text-align:center;min-width:0}
   .job{padding:16px 0;border-bottom:1px solid var(--border-muted)}
+  
+  .stage b{display:block;font-size:13.5px}
+  .stage span{color:var(--muted);font-size:11.5px}
+  .stage.hot{border-color:#26a641;box-shadow:0 0 0 1px #26a641 inset}
+
+  .link{width:46px;flex:none;position:relative;height:14px;overflow:hidden}
+
+  .link i{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--green-bright);opacity:0;animation:flow 1.8s linear infinite}
+
+  .link i:nth-child(2){animation-delay:.6s}
+  .link i:nth-child(3){animation-delay:1.2s}
+
+  @keyframes flow{0%{left:-8px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+
+  @media(max-width:700px){.stage b{font-size:11.5px}.stage span{font-size:10px}.link{width:22px}}
+
+  @media (prefers-reduced-motion: reduce){.link i{animation:none;opacity:.6}}
+  
   .job:last-child{border-bottom:none}
   .job h3{font-size:16px}
   .job h3 .co{color:var(--accent);font-weight:600}
@@ -111,15 +132,18 @@
     <div class="mark">G</div>
     <div class="crumb">pygaganthon <span class="sep">/</span> <span class="repo">portfolio</span><span class="badge-public">Public</span></div>
     <div class="spacer"></div>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </div>
 </div>
 
+  <div class="tabbar">
+    <div class="wrap">
+      <a class="tab" href="#skills">Skills</a>
+      <a class="tab active" href="#projects">Projects</a>
+      <a class="tab" href="#experience">Experience</a>
+      <a class="tab" href="#contact">Contact</a>
+    </div>
+  </div>
+  
 <div class="wrap">
   <div class="layout">
 
@@ -179,10 +203,20 @@
             <div class="stat"><b>350+</b><span>stores served</span></div>
             <div class="stat"><b>~7 min</b><span>rollback time, was 40 to 50 minutes</span></div>
           </div>
-          <h2>📈 Loyalty platform traffic</h2>
-          <p class="muted" style="font-size:13.5px">One year of production days on the platform I own. Darker means busier, and the brightest squares are peak sale events (2,765 requests per second, 0.005% errors).</p>
-          <div class="graph" id="graph" aria-hidden="true"></div>
-          <div class="graph-legend"><span>Peak sale day: 2,765 rps · ~5 rps fell through to the vendor</span><span>Less <i class="sq" style="background:#161b22"></i><i class="sq" style="background:#0e4429"></i><i class="sq" style="background:#006d32"></i><i class="sq" style="background:#26a641"></i><i class="sq" style="background:#39d353"></i> More</span></div>
+<h2>⚙ Loyalty platform pipeline</h2>
+          <div class="pipe" role="img" aria-label="Pipeline diagram: stores send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view">
+            <div class="stage">350+ stores<br>transactions</div>
+
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage">Ingest API<br>API Gateway</div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage hot">Kafka brokers<br>loyalty topics</div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage">Stream consumers<br>Java services</div>
+            <div class="link"><i></i><i></i><i></i></div>
+            <div class="stage">Aurora + DynamoDB<br>storage and views</div>
+          </div>
+          <p class="muted" style="font-size:13.5px">About 10M transactions a day. Peak sale day: 2,765 messages per second, error rate 0.005 percent.</p>
         </div>
       </div>
 
@@ -295,23 +329,5 @@
   <footer>© 2026 Gagan Deep · Seattle, WA · Built as a GitHub Pages site</footer>
 </div>
 
-<script>
-  (function(){
-    var g = document.getElementById('graph');
-    var seed = 42;
-    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-    var html = '';
-    for (var w = 0; w < 52; w++){
-      for (var d = 0; d < 7; d++){
-        var r = rnd(), cls = '';
-        var weekend = (d === 0 || d === 6);
-        var v = r * (weekend ? 0.45 : 1);
-        if (v > 0.86) cls = 'l4'; else if (v > 0.68) cls = 'l3'; else if (v > 0.5) cls = 'l2'; else if (v > 0.3) cls = 'l1';
-        html += '<i class="' + cls + '"></i>';
-      }
-    }
-    g.innerHTML = html;
-  })();
-</script>
 </body>
 </html>
