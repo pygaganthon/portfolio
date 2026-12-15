@@ -39,7 +39,7 @@
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
   .layout{display:grid;grid-template-columns:296px 1fr;gap:24px;padding-top:28px}
   @media(max-width:900px){.layout{grid-template-columns:1fr}}
-  .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#238636);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;color:#fff;border:1px solid var(--border);letter-spacing:-2px}
+  .avatar{width:260px;height:260px;max-width:100%;border-radius:50%;object-fit:cover;border:1px solid var(--border);background:#1f6feb}
   .vcard-names{padding:16px 0 4px}
   .vcard-names .fullname{font-size:26px;font-weight:600;line-height:1.25}
   .vcard-names .username{font-size:20px;font-weight:300;color:var(--muted);line-height:1.3}
@@ -124,7 +124,7 @@
   <div class="layout">
 
     <aside>
-      <div class="avatar" role="img" aria-label="Gagan Deep">GD</div>
+      <img class="avatar" src="profile.jpg" alt="Photo of Gagan Deep">
       <div class="vcard-names">
         <div class="fullname">Gagan Deep</div>
         <div class="username">pygaganthon</div>
