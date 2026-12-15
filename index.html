@@ -246,33 +246,31 @@
           </div>
           <h2>⚙️ Loyalty platform design</h2>
           <div class="arch">
-            <div class="lane">Transactions</div>
-            <div class="pipe" role="img" aria-label="Loyalty platform design, transactions flow: stores and outside card spend send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view, synced with the points vendor, the system of record, which feeds analytics and finance downstream">
-              <div class="stage"><b>350+ stores</b><span>plus card spend outside Nordstrom</span></div>
+            <div class="pipe" role="img" aria-label="Loyalty platform design, transactions flow: stores and digital channels send transactions through an ingest API into Kafka brokers, then stream consumers write to Aurora PostgreSQL and a DynamoDB materialized view, synced with the points vendor, the system of record, which feeds analytics and finance downstream">
+              <div class="stage"><b>Stores and Digital</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Ingest API</b><span>API Gateway</span></div>
+              <div class="stage"><b>Ingest API</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage hot"><b>Kafka brokers</b><span>loyalty topics</span></div>
+              <div class="stage hot"><b>Kafka brokers</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Stream consumers</b><span>Java services</span></div>
+              <div class="stage"><b>Stream consumers</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Aurora + DynamoDB</b><span>storage and views</span></div>
+              <div class="stage"><b>Aurora + DynamoDB</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Points vendor</b><span>system of record</span></div>
+              <div class="stage"><b>Points vendor</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Analytics + Finance</b><span>downstream of the vendor</span></div>
+              <div class="stage"><b>Analytics + Finance</b></div>
             </div>
-            <div class="lane">Checkout</div>
             <div class="pipe" role="img" aria-label="Loyalty platform design, checkout flow: checkout calls the Checkout Points Service, which reads the DynamoDB materialized view, on a view miss calls the points vendor, which posts the points and sends the data back, and also calls more downstream services">
-              <div class="stage"><b>Checkout</b><span>customers redeem points</span></div>
+              <div class="stage"><b>Checkout</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage hot"><b>Checkout Points Service</b><span>API service</span></div>
+              <div class="stage hot"><b>Checkout Points Service</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>DynamoDB view</b><span>answer in under 10ms</span></div>
+              <div class="stage"><b>DynamoDB view</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>Points vendor</b><span>called on a view miss</span></div>
+              <div class="stage"><b>Points vendor</b></div>
               <div class="link"><i></i><i></i><i></i></div>
-              <div class="stage"><b>More downstream services</b><span>called by the service</span></div>
+              <div class="stage"><b>More downstream services</b></div>
             </div>
           </div>
         </div>
@@ -305,7 +303,7 @@
       </div>
 
       <div class="box" id="experience">
-        <div class="box-head"><span><span class="mono">experience</span> / work history</span><span>8 entries</span></div>
+        <div class="box-head"><span><span class="mono">experience</span> / work history</span><span>7 entries</span></div>
         <div class="box-body" style="padding-top:8px;padding-bottom:8px">
           <div class="job">
             <h3>Software Engineer II · <span class="co"><img class="logo" src="https://www.google.com/s2/favicons?domain=nordstrom.com&sz=128" alt="" loading="lazy" onerror="this.remove()">Nordstrom</span></h3>
